@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Painel de indicadores educacionais da rede municipal, com dados públicos do INEP. Demonstração.">
+  <title>Painel da Rede | Demonstração com dados reais</title>
+  <link rel="stylesheet" href="css/base.css?v=14">
+  <link rel="stylesheet" href="css/demo.css?v=14">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo demo-logo"><img src="img/icons/panorama.png" alt=""></span>
+      <div class="sidebar-title">
+        <span class="sidebar-title-main" id="marcaNome">Painel da Rede</span>
+        <span class="sidebar-title-sub" id="marcaSub">Demonstração com dados reais</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">NAVEGAÇÃO</div>
+      <nav class="sidebar-nav" id="nav"></nav>
+    </div>
+
+    <div class="sidebar-section demo-completa" id="sbCompleta" hidden>
+      <div class="sidebar-section-label">NA VERSÃO COMPLETA</div>
+      <ul id="listaCompleta"></ul>
+      <a class="demo-ref" id="sbRef" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="demo-cta" id="btnCta" href="#" hidden>Solicitar apresentação</a>
+      <div class="demo-contato" id="sbContato"></div>
+      <div class="demo-aviso" id="sbAviso"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-wrapper">
+    <div class="main-scroll" id="main-content">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>Carregando indicadores...</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="bol-modal" id="modal" hidden>
+    <div class="bol-caixa" role="dialog" aria-modal="true" aria-labelledby="bolTitulo">
+      <button class="bol-fechar" id="modalFechar" type="button">Fechar</button>
+      <div id="modalCorpo"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+</body>
+
+</html>

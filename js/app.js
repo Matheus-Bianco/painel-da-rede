@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '12';
+  var VERSAO = '13';
   var CFG = window.DEMO_CONFIG || {};
   var S = { d: null, view: 'home', charts: {}, maps: [], st: {}, brasoes: {}, fotos: {}, f: { ano: null, loc: 0, dist: -1 } };
 
@@ -1228,6 +1228,19 @@
     $('marcaNome').textContent = CFG.marca || 'Painel da Rede';
     document.title = (CFG.marca || 'Painel da Rede') + ' | Demonstração com dados reais';
   }
+  // Endereços dos dados do município, para leitores de tela e assistentes de IA (bloco invisível no topo da página e <link rel="alternate">)
+  function dadosAbertos() {
+    var raiz = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''), d = S.d;
+    var json = raiz + 'dados/' + d.cod + '.json', texto = raiz + 'ia/' + d.cod + '.html', el = $('dadosAbertos');
+    if (el) {
+      el.innerHTML = '<p>Dados abertos deste painel: rede municipal de ' + esc(local()) + '. Todos os indicadores, por escola e por ano, estão no arquivo JSON ' +
+        '<a tabindex="-1" href="' + json + '">' + json + '</a>, com a explicação de cada campo na chave "legenda". Os mesmos dados, escritos por extenso, estão em ' +
+        '<a tabindex="-1" href="' + texto + '">' + texto + '</a>.</p>';
+    }
+    var lk = document.createElement('link');
+    lk.rel = 'alternate'; lk.type = 'application/json'; lk.href = json; lk.title = 'Dados do painel em JSON';
+    document.head.appendChild(lk);
+  }
   function telaInicial(msg) {
     $('sidebar').style.display = 'none';
     $('main-content').innerHTML = '<div class="inicio"><h1>' + esc(CFG.marca || 'Painel da Rede') + '</h1>' +
@@ -1253,6 +1266,7 @@
     S.f = { ano: null, loc: 0, dist: -1 };
     $('marcaSub').textContent = local();
     document.title = (CFG.marca || 'Painel da Rede') + ' | ' + local();
+    dadosAbertos();
     $('nav').innerHTML = SECOES.map(function (s) {
       return '<button class="sidebar-tab" data-view="' + s.id + '" id="tab-' + s.id + '"><img class="nav-icon" src="' + ico(s.ico) + '" alt=""> ' + s.rot + '</button>';
     }).join('');

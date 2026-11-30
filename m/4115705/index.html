@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Indicadores educacionais da rede municipal de Matinhos (PR): matrículas, infraestrutura, docentes, fluxo, distorção idade-série, IDEB e SAEB por escola. Dados públicos do INEP. Demonstração.">
+  <link rel="canonical" href="https://matheus-bianco.github.io/painel-da-rede/m/4115705/">
+  <link rel="alternate" type="application/json" title="Dados do painel em JSON" href="https://matheus-bianco.github.io/painel-da-rede/dados/4115705.json">
+  <title>Painel de Indicadores da Educação de Matinhos (PR) | Demonstração com dados reais</title>
+  <link rel="stylesheet" href="../../css/base.css?v=18">
+  <link rel="stylesheet" href="../../css/demo.css?v=18">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo demo-logo"><img src="../../img/icons/panorama.png" alt=""></span>
+      <div class="sidebar-title">
+        <span class="sidebar-title-main" id="marcaNome">Painel da Rede</span>
+        <span class="sidebar-title-sub" id="marcaSub">Demonstração com dados reais</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">NAVEGAÇÃO</div>
+      <nav class="sidebar-nav" id="nav"></nav>
+    </div>
+
+    <div class="sidebar-section demo-completa" id="sbCompleta" hidden>
+      <div class="sidebar-section-label">NA VERSÃO COMPLETA</div>
+      <ul id="listaCompleta"></ul>
+      <a class="demo-ref" id="sbRef" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="demo-cta" id="btnCta" href="#" hidden>Solicitar apresentação</a>
+      <div class="demo-contato" id="sbContato"></div>
+      <div class="demo-aviso" id="sbAviso"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-wrapper">
+    <div class="main-scroll" id="main-content">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>Carregando indicadores...</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="bol-modal" id="modal" hidden>
+    <div class="bol-caixa" role="dialog" aria-modal="true" aria-labelledby="bolTitulo">
+      <button class="bol-fechar" id="modalFechar" type="button">Fechar</button>
+      <div id="modalCorpo"></div>
+    </div>
+  </div>
+
+  <script>window.PAINEL_MUN = '4115705'; window.PAINEL_RAIZ = '../../';</script>
+
+  <script src="../../js/config.js?v=18"></script>
+  <script src="../../js/app.js?v=18"></script>
+
+  <!-- Os mesmos dados dos gráficos, em texto, para leitores de tela e assistentes de IA -->
+<div class="so-leitor" id="dadosAbertos" data-estatico="1">
+<p>Dados abertos deste painel: rede municipal de Matinhos (PR). O texto abaixo traz todos os indicadores que os gráficos, o mapa e as tabelas desta página mostram. Os mesmos dados estão em formato JSON, com a explicação de cada campo na chave "legenda", em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/dados/4115705.json">https://matheus-bianco.github.io/painel-da-rede/dados/4115705.json</a>, e em uma página só de texto, em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/ia/4115705.html">https://matheus-bianco.github.io/painel-da-rede/ia/4115705.html</a>.</p>
+<h2>Dados educacionais da rede municipal de Matinhos (PR)</h2>
+<p>Esta página traz, em texto, os mesmos dados públicos do painel de indicadores da rede municipal de Matinhos, para leitura por assistentes de inteligência artificial e leitores de tela. Os gráficos, o mapa e os filtros desta página mostram estes mesmos dados. É uma demonstração com dados reais.</p>
+<p>Como ler: todos os números se referem apenas às escolas da rede municipal em atividade. Matrículas, docentes, turmas e infraestrutura vêm do Censo Escolar 2025 (INEP). IDEB e SAEB são os resultados divulgados pelo INEP até 2025. A distorção idade-série é a de 2025 e indica o percentual de alunos com dois anos ou mais de atraso escolar. O INSE (2023) é o nível socioeconômico dos alunos da escola, de 1 (mais baixo) a 8 (mais alto). O ICG (2025) é a complexidade de gestão da escola, de 1 (menos complexa) a 6 (mais complexa). "sd" significa sem dado divulgado; um indicador que não aparece na linha de uma escola não foi divulgado para ela. Decimais usam vírgula. As seções 1 a 3 trazem o essencial para comparar escolas; as seções seguintes trazem as séries históricas da rede e o detalhe de cada escola.</p>
+<h2>1. Resumo da rede municipal</h2>
+<ul><li>Matrículas em 2025: 4938</li><li>Escolas em atividade: 22 (das quais 0 rurais)</li><li>Docentes: 311; turmas: 293</li><li>Matrículas em tempo integral: 201; da educação especial: 315; em escolas rurais: 0</li><li>IDEB anos iniciais 2025: 6,5 (rede pública de PR: 6,9)</li><li>IDEB anos finais 2025: sd (rede pública de PR: 5,8)</li><li>Distorção idade-série no ensino fundamental: 6,0% (anos iniciais 6,0%, anos finais sd)</li></ul>
+<p>Médias simples entre as escolas, para comparar uma escola com as demais (dão o mesmo peso a cada escola, por isso podem diferir um pouco das taxas da rede acima):</p>
+<ul><li>IDEB 2025 anos iniciais: 6,7 (7 escolas com resultado)</li><li>IDEB 2025 anos finais: sd (0 escolas com resultado)</li><li>Distorção idade-série anos iniciais: 5,8% (7 escolas)</li><li>Distorção idade-série anos finais: sd (0 escolas)</li><li>Nível socioeconômico INSE (média dos níveis, de 1 a 8): 5,4 (7 escolas)</li><li>Matrículas por escola: 224,5</li><li>Percentual de escolas da rede sem cada item principal de infraestrutura: água potável 0,0%, esgoto da rede pública 4,5%, banheiro 0,0%, biblioteca ou sala de leitura 45,5%, laboratório de informática 100,0%, quadra de esportes 77,3%, refeitório 0,0%, internet 0,0%, internet para alunos 100,0%, algum recurso de acessibilidade 31,8%, banheiro acessível 54,5%, sala de recursos (AEE) 68,2%</li></ul>
+<h2>2. Escolas em destaque</h2>
+<h3>As 7 escolas com maior distorção idade-série</h3>
+<p>Ordenadas pelo maior valor entre anos iniciais e anos finais (7 escolas têm o indicador). Os itens de infraestrutura citados são os 12 principais: água potável, esgoto da rede pública, banheiro, biblioteca ou sala de leitura, laboratório de informática, quadra de esportes, refeitório, internet, internet para alunos, algum recurso de acessibilidade, banheiro acessível e sala de recursos (AEE).</p>
+<ol><li><b>LUIZ CARLOS DOS SANTOS E MEI EF</b>: distorção idade-série 10,7% nos anos iniciais; IDEB 2025 anos iniciais 5,7; INSE 5 de 8; 449 matrículas; não tem: laboratório de informática, internet para alunos.</li><li><b>FRANCISCO DOS SANTOS JR E MEI EF</b>: distorção idade-série 8,0% nos anos iniciais; IDEB 2025 anos iniciais 6,4; INSE 5 de 8; 536 matrículas; não tem: laboratório de informática, internet para alunos.</li><li><b>OITO DE MAIO E MEI EF</b>: distorção idade-série 6,1% nos anos iniciais; IDEB 2025 anos iniciais 6,5; INSE 5 de 8; 302 matrículas; não tem: laboratório de informática, internet para alunos.</li><li><b>ELIAS ABRAHAO E M PASTOREI EF</b>: distorção idade-série 5,4% nos anos iniciais; IDEB 2025 anos iniciais 5,9; INSE 5 de 8; 670 matrículas; não tem: esgoto da rede pública, laboratório de informática, quadra de esportes, internet para alunos.</li><li><b>WALLACE T DE MELLO E SILVA E MEF</b>: distorção idade-série 5,0% nos anos iniciais; IDEB 2025 anos iniciais 6,8; INSE 6 de 8; 617 matrículas; não tem: laboratório de informática, internet para alunos.</li><li><b>CAETANA PARANHOS E M PROFAEI EF</b>: distorção idade-série 3,4% nos anos iniciais; IDEB 2025 anos iniciais 7,8; INSE 6 de 8; 358 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática, internet para alunos, banheiro acessível.</li><li><b>MONTEIRO LOBATO E MEI EF</b>: distorção idade-série 2,0% nos anos iniciais; IDEB 2025 anos iniciais 7,6; INSE 6 de 8; 325 matrículas; não tem: laboratório de informática, quadra de esportes, internet para alunos.</li></ol>
+<h3>As 7 escolas com menor IDEB 2025 nos anos iniciais</h3>
+<ol><li><b>LUIZ CARLOS DOS SANTOS E MEI EF</b>: IDEB 2025 anos iniciais 5,7 (2023: 5,8); distorção idade-série 10,7%; INSE 5 de 8; 449 matrículas.</li><li><b>ELIAS ABRAHAO E M PASTOREI EF</b>: IDEB 2025 anos iniciais 5,9 (2023: 5,7); distorção idade-série 5,4%; INSE 5 de 8; 670 matrículas.</li><li><b>FRANCISCO DOS SANTOS JR E MEI EF</b>: IDEB 2025 anos iniciais 6,4 (2023: 6,0); distorção idade-série 8,0%; INSE 5 de 8; 536 matrículas.</li><li><b>OITO DE MAIO E MEI EF</b>: IDEB 2025 anos iniciais 6,5 (2023: 6,3); distorção idade-série 6,1%; INSE 5 de 8; 302 matrículas.</li><li><b>WALLACE T DE MELLO E SILVA E MEF</b>: IDEB 2025 anos iniciais 6,8 (2023: 6,2); distorção idade-série 5,0%; INSE 6 de 8; 617 matrículas.</li><li><b>MONTEIRO LOBATO E MEI EF</b>: IDEB 2025 anos iniciais 7,6 (2023: 7,0); distorção idade-série 2,0%; INSE 6 de 8; 325 matrículas.</li><li><b>CAETANA PARANHOS E M PROFAEI EF</b>: IDEB 2025 anos iniciais 7,8 (2023: 7,4); distorção idade-série 3,4%; INSE 6 de 8; 358 matrículas.</li></ol>
+<h2>3. Todas as escolas da rede municipal (22): indicadores principais</h2>
+<p>Da maior para a menor em matrículas. Cada linha traz matrículas, IDEB 2025, distorção idade-série, INSE (de 1 a 8), ICG (de 1 a 6) e quantos dos 12 itens principais de infraestrutura a escola não tem. As escolas são urbanas, salvo quando indicado.</p>
+<ol><li><b>ELIAS ABRAHAO E M PASTOREI EF</b>: 670 matrículas; IDEB 2025 anos iniciais 5,9; distorção anos iniciais 5,4%; INSE 5; ICG 3; faltam 4 dos 12 itens principais.</li><li><b>WALLACE T DE MELLO E SILVA E MEF</b>: 617 matrículas; IDEB 2025 anos iniciais 6,8; distorção anos iniciais 5,0%; INSE 6; ICG 5; faltam 2 dos 12 itens principais.</li><li><b>FRANCISCO DOS SANTOS JR E MEI EF</b>: 536 matrículas; IDEB 2025 anos iniciais 6,4; distorção anos iniciais 8,0%; INSE 5; ICG 3; faltam 2 dos 12 itens principais.</li><li><b>LUIZ CARLOS DOS SANTOS E MEI EF</b>: 449 matrículas; IDEB 2025 anos iniciais 5,7; distorção anos iniciais 10,7%; INSE 5; ICG 3; faltam 2 dos 12 itens principais.</li><li><b>CAETANA PARANHOS E M PROFAEI EF</b>: 358 matrículas; IDEB 2025 anos iniciais 7,8; distorção anos iniciais 3,4%; INSE 6; ICG 3; faltam 4 dos 12 itens principais.</li><li><b>MONTEIRO LOBATO E MEI EF</b>: 325 matrículas; IDEB 2025 anos iniciais 7,6; distorção anos iniciais 2,0%; INSE 6; ICG 3; faltam 3 dos 12 itens principais.</li><li><b>OITO DE MAIO E MEI EF</b>: 302 matrículas; IDEB 2025 anos iniciais 6,5; distorção anos iniciais 6,1%; INSE 5; ICG 3; faltam 2 dos 12 itens principais.</li><li><b>QUATRO DE MARCO E MEI EF</b>: 215 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>LEOCADIA O DOS SANTOS E M PROFAEI EF</b>: 208 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>JUNARA C M E I</b>: 192 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>PINGO DE GENTE C M E I</b>: 177 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>CENTRO MUNICIPAL DE EDUCACAO INFANTIL PROFESSORA GIGI BONATTO</b>: 144 matrículas; ICG 2; faltam 4 dos 12 itens principais.</li><li><b>JOSE WIGANDO MENDES C M E I</b>: 110 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>ESTRELA CINTILANTE C M E I</b>: 93 matrículas; ICG 2; faltam 7 dos 12 itens principais.</li><li><b>BOLINHA DE NEVE C M E I</b>: 88 matrículas; ICG 2; faltam 7 dos 12 itens principais.</li><li><b>CAMINHO ALEGRE C M E I</b>: 77 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>SININHO DOURADO C M E I</b>: 76 matrículas; ICG 2; faltam 7 dos 12 itens principais.</li><li><b>ROSA MARIA DE FREITAS MESQUITA C M E I</b>: 73 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>RAQUEL SILVINO DA SILVA C M E I PROF</b>: 72 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>SARAH MESQUITA RAMOS C M E I</b>: 71 matrículas; ICG 2; faltam 6 dos 12 itens principais.</li><li><b>REINO DA ALEGRIA I C M E I</b>: 57 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>CANTINHO FELIZ C M E I</b>: 28 matrículas; ICG 1; faltam 6 dos 12 itens principais.</li></ol>
+<h2>4. Matrículas, escolas e docentes por ano</h2>
+<table>
+<tr><th>Ano</th><th>Matrículas</th><th>Escolas</th><th>Docentes</th><th>Matrículas rurais</th><th>Creche</th><th>Pré-escola</th><th>Anos iniciais</th><th>EJA</th></tr>
+<tr><td>2019</td><td>4730</td><td>21</td><td>266</td><td>0</td><td>938</td><td>870</td><td>2818</td><td>104</td></tr>
+<tr><td>2020</td><td>4823</td><td>22</td><td>289</td><td>0</td><td>799</td><td>1042</td><td>2921</td><td>61</td></tr>
+<tr><td>2021</td><td>4806</td><td>22</td><td>312</td><td>0</td><td>759</td><td>972</td><td>3020</td><td>55</td></tr>
+<tr><td>2022</td><td>5016</td><td>22</td><td>298</td><td>0</td><td>832</td><td>1019</td><td>3079</td><td>86</td></tr>
+<tr><td>2023</td><td>4997</td><td>22</td><td>311</td><td>0</td><td>855</td><td>1086</td><td>3001</td><td>55</td></tr>
+<tr><td>2024</td><td>4944</td><td>22</td><td>308</td><td>0</td><td>835</td><td>1081</td><td>2972</td><td>56</td></tr>
+<tr><td>2025</td><td>4938</td><td>22</td><td>311</td><td>0</td><td>828</td><td>1016</td><td>3042</td><td>52</td></tr>
+</table>
+<p>Perfil das matrículas em 2025: feminino 2418, masculino 2520; cor ou raça: branca 3419, parda 1335, preta 71, amarela 17, indígena 0, não declarada 96; tempo integral por etapa: educação infantil 3 de 1844, anos iniciais 198 de 3042; matrículas por ano do ensino fundamental: 1º ano 620, 2º ano 611, 3º ano 619, 4º ano 656, 5º ano 536; alunos que usam transporte escolar público: 1161.</p>
+<h2>5. IDEB e SAEB da rede municipal</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>IDEB da rede municipal</th><th>IDEB da rede pública de PR</th><th>SAEB Matemática</th><th>SAEB Língua Portuguesa</th></tr>
+<tr><td>2005</td><td>3,9</td><td>4,4</td><td>189,6</td><td>184,6</td></tr>
+<tr><td>2007</td><td>4,6</td><td>4,8</td><td>201,5</td><td>186,0</td></tr>
+<tr><td>2009</td><td>5,1</td><td>5,3</td><td>212,9</td><td>193,5</td></tr>
+<tr><td>2011</td><td>4,9</td><td>5,4</td><td>210,0</td><td>190,3</td></tr>
+<tr><td>2013</td><td>6,0</td><td>5,8</td><td>237,2</td><td>216,2</td></tr>
+<tr><td>2015</td><td>6,2</td><td>6,1</td><td>237,7</td><td>222,8</td></tr>
+<tr><td>2017</td><td>6,6</td><td>6,3</td><td>245,1</td><td>233,7</td></tr>
+<tr><td>2019</td><td>6,4</td><td>6,4</td><td>242,3</td><td>225,5</td></tr>
+<tr><td>2021</td><td>6,0</td><td>6,1</td><td>220,7</td><td>216,8</td></tr>
+<tr><td>2023</td><td>6,2</td><td>6,5</td><td>229,3</td><td>222,2</td></tr>
+<tr><td>2025</td><td>6,5</td><td>6,9</td><td>238,4</td><td>224,6</td></tr>
+</table>
+<p>Anos finais: a rede municipal não tem IDEB divulgado nesta etapa.</p>
+<h2>6. Aprovação, reprovação e abandono (%)</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>Aprovação</th><th>Reprovação</th><th>Abandono</th></tr>
+<tr><td>2020</td><td>96,5</td><td>3,0</td><td>0,5</td></tr>
+<tr><td>2021</td><td>97,4</td><td>2,5</td><td>0,1</td></tr>
+<tr><td>2022</td><td>96,8</td><td>3,2</td><td>0,0</td></tr>
+<tr><td>2023</td><td>97,6</td><td>2,4</td><td>0,0</td></tr>
+<tr><td>2024</td><td>97,0</td><td>3,0</td><td>0,0</td></tr>
+<tr><td>2025</td><td>99,1</td><td>0,9</td><td>0,0</td></tr>
+</table>
+<p>Anos finais: sem taxas de rendimento divulgadas para a rede municipal.</p>
+<h2>7. Distorção idade-série em 2025 (%)</h2>
+<p>Por ano escolar: 1º ano 0,9, 2º ano 1,6, 3º ano 7,1, 4º ano 10,7, 5º ano 9,7. Escolas urbanas: anos iniciais 6,0, anos finais sd. Escolas rurais: anos iniciais sd, anos finais sd.</p>
+<h2>8. Infraestrutura: percentual de escolas da rede com cada item</h2>
+<table>
+<tr><th>Grupo</th><th>Item</th><th>2025 (%)</th><th>2024 (%)</th></tr>
+<tr><td>Serviços básicos</td><td>Água potável</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Água da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Energia da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Esgoto da rede pública</td><td>95,5</td><td>95,5</td></tr>
+<tr><td>Serviços básicos</td><td>Coleta de lixo</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Banheiro</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Biblioteca ou sala de leitura</td><td>54,5</td><td>59,1</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de informática</td><td>0,0</td><td>4,5</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de ciências</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Quadra de esportes</td><td>22,7</td><td>27,3</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Parque infantil</td><td>81,8</td><td>86,4</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Pátio coberto</td><td>59,1</td><td>50,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Refeitório</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Sala de professores</td><td>86,4</td><td>90,9</td></tr>
+<tr><td>Tecnologia</td><td>Internet</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Tecnologia</td><td>Banda larga</td><td>63,6</td><td>63,6</td></tr>
+<tr><td>Tecnologia</td><td>Internet para alunos</td><td>0,0</td><td>4,5</td></tr>
+<tr><td>Tecnologia</td><td>Computador de mesa para alunos</td><td>59,1</td><td>40,9</td></tr>
+<tr><td>Tecnologia</td><td>Computador portátil para alunos</td><td>36,4</td><td>40,9</td></tr>
+<tr><td>Tecnologia</td><td>Tablet para alunos</td><td>4,5</td><td>4,5</td></tr>
+<tr><td>Tecnologia</td><td>Projetor multimídia</td><td>72,7</td><td>68,2</td></tr>
+<tr><td>Tecnologia</td><td>Lousa digital</td><td>4,5</td><td>4,5</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Algum recurso de acessibilidade</td><td>68,2</td><td>68,2</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Rampas</td><td>31,8</td><td>36,4</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Corrimão e guarda-corpos</td><td>13,6</td><td>31,8</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Pisos táteis</td><td>13,6</td><td>13,6</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Banheiro acessível</td><td>45,5</td><td>59,1</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Sala de recursos (AEE)</td><td>31,8</td><td>31,8</td></tr>
+</table>
+<h2>9. Docentes e contexto das escolas</h2>
+<p>Docentes: 311. Por etapa (um docente pode atuar em mais de uma): creche 98, pré-escola 89, anos iniciais 152, eja 5. Maior escolaridade: ensino fundamental 0, ensino médio 5, superior sem pós 29, especialização 271, mestrado 6, doutorado 0. Com ensino superior: 306, dos quais 302 com licenciatura. Vínculo: concursado 311.</p>
+<p>Número de escolas por nível socioeconômico (INSE 2023, do nível 1 ao 8): nível 1: 0, nível 2: 0, nível 3: 0, nível 4: 0, nível 5: 4, nível 6: 3, nível 7: 0, nível 8: 0. Número de escolas por complexidade de gestão (ICG 2025, do nível 1 ao 6): nível 1: 1, nível 2: 14, nível 3: 6, nível 4: 0, nível 5: 1, nível 6: 0.</p>
+<h2>10. Detalhe de cada escola (22)</h2>
+<p>Complementa a seção 3, na mesma ordem: código INEP, localização, matrículas por etapa, docentes, turmas, IDEB 2023 e os itens de infraestrutura que a escola não tem, entre os 28 da seção 8.</p>
+<ol><li><b>ELIAS ABRAHAO E M PASTOREI EF</b>: código INEP 41139909; urbana; matrículas por etapa: pré-escola 40, anos iniciais 630; 32 docentes; 29 turmas; 1 matrículas em tempo integral; 59 matrículas da educação especial; IDEB 2023 anos iniciais 5,7; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, pisos táteis.</li><li><b>WALLACE T DE MELLO E SILVA E MEF</b>: código INEP 41381785; urbana; matrículas por etapa: anos iniciais 565, EJA 52; 33 docentes; 26 turmas; 56 matrículas da educação especial; IDEB 2023 anos iniciais 6,2; não tem: laboratório de informática, laboratório de ciências, parque infantil, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, rampas, pisos táteis.</li><li><b>FRANCISCO DOS SANTOS JR E MEI EF</b>: código INEP 41531981; urbana; matrículas por etapa: pré-escola 30, anos iniciais 506; 31 docentes; 26 turmas; 99 matrículas em tempo integral; 25 matrículas da educação especial; IDEB 2023 anos iniciais 6,0; não tem: laboratório de informática, laboratório de ciências, internet para alunos, tablet para alunos, rampas, corrimão e guarda-corpos, pisos táteis.</li><li><b>LUIZ CARLOS DOS SANTOS E MEI EF</b>: código INEP 41140001; urbana; matrículas por etapa: anos iniciais 449; 21 docentes; 20 turmas; 84 matrículas em tempo integral; 28 matrículas da educação especial; IDEB 2023 anos iniciais 5,8; não tem: laboratório de informática, laboratório de ciências, parque infantil, banda larga, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, rampas, pisos táteis.</li><li><b>CAETANA PARANHOS E M PROFAEI EF</b>: código INEP 41139941; urbana; matrículas por etapa: pré-escola 35, anos iniciais 323; 19 docentes; 16 turmas; 27 matrículas da educação especial; IDEB 2023 anos iniciais 7,4; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, pátio coberto, banda larga, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>MONTEIRO LOBATO E MEI EF</b>: código INEP 41140010; urbana; matrículas por etapa: pré-escola 19, anos iniciais 306; 16 docentes; 14 turmas; 9 matrículas em tempo integral; 24 matrículas da educação especial; IDEB 2023 anos iniciais 7,0; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, pátio coberto, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis.</li><li><b>OITO DE MAIO E MEI EF</b>: código INEP 41140028; urbana; matrículas por etapa: pré-escola 39, anos iniciais 263; 14 docentes; 12 turmas; 5 matrículas em tempo integral; 21 matrículas da educação especial; IDEB 2023 anos iniciais 6,3; não tem: laboratório de informática, laboratório de ciências, pátio coberto, banda larga, internet para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis.</li><li><b>QUATRO DE MARCO E MEI EF</b>: código INEP 41140044; urbana; matrículas por etapa: creche 77, pré-escola 138; 14 docentes; 14 turmas; 13 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, internet para alunos, computador portátil para alunos, tablet para alunos, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>LEOCADIA O DOS SANTOS E M PROFAEI EF</b>: código INEP 41139992; urbana; matrículas por etapa: pré-escola 208; 11 docentes; 12 turmas; 10 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, rampas, corrimão e guarda-corpos, banheiro acessível, sala de recursos (AEE).</li><li><b>JUNARA C M E I</b>: código INEP 41156668; urbana; matrículas por etapa: creche 87, pré-escola 105; 15 docentes; 16 turmas; 7 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis, sala de recursos (AEE).</li><li><b>PINGO DE GENTE C M E I</b>: código INEP 41155785; urbana; matrículas por etapa: pré-escola 177; 12 docentes; 12 turmas; 2 matrículas em tempo integral; 6 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, banda larga, internet para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>CENTRO MUNICIPAL DE EDUCACAO INFANTIL PROFESSORA GIGI BONATTO</b>: código INEP 41157745; urbana; matrículas por etapa: creche 144; 11 docentes; 16 turmas; 1 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, sala de recursos (AEE).</li><li><b>JOSE WIGANDO MENDES C M E I</b>: código INEP 41157702; urbana; matrículas por etapa: creche 83, pré-escola 27; 11 docentes; 10 turmas; 1 matrículas em tempo integral; 2 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, banda larga, internet para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, rampas, corrimão e guarda-corpos, sala de recursos (AEE).</li><li><b>ESTRELA CINTILANTE C M E I</b>: código INEP 41376650; urbana; matrículas por etapa: creche 42, pré-escola 51; 12 docentes; 8 turmas; 10 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>BOLINHA DE NEVE C M E I</b>: código INEP 41376633; urbana; matrículas por etapa: creche 35, pré-escola 53; 7 docentes; 8 turmas; 4 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, banda larga, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>CAMINHO ALEGRE C M E I</b>: código INEP 41376668; urbana; matrículas por etapa: creche 41, pré-escola 36; 11 docentes; 8 turmas; 6 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, internet para alunos, tablet para alunos, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>SININHO DOURADO C M E I</b>: código INEP 41376641; urbana; matrículas por etapa: creche 48, pré-escola 28; 5 docentes; 8 turmas; 6 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, sala de professores, internet para alunos, tablet para alunos, projetor multimídia, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>ROSA MARIA DE FREITAS MESQUITA C M E I</b>: código INEP 41376676; urbana; matrículas por etapa: creche 73; 11 docentes; 10 turmas; 1 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, sala de professores, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>RAQUEL SILVINO DA SILVA C M E I PROF</b>: código INEP 41150473; urbana; matrículas por etapa: creche 72; 8 docentes; 10 turmas; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, lousa digital, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>SARAH MESQUITA RAMOS C M E I</b>: código INEP 41376617; urbana; matrículas por etapa: creche 41, pré-escola 30; 6 docentes; 6 turmas; 6 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, banda larga, internet para alunos, computador portátil para alunos, tablet para alunos, lousa digital, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>REINO DA ALEGRIA I C M E I</b>: código INEP 41376595; urbana; matrículas por etapa: creche 57; 7 docentes; 8 turmas; 3 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, banda larga, internet para alunos, lousa digital, rampas, corrimão e guarda-corpos, pisos táteis, sala de recursos (AEE).</li><li><b>CANTINHO FELIZ C M E I</b>: código INEP 41376609; urbana; matrículas por etapa: creche 28; 4 docentes; 4 turmas; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, sala de professores, internet para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li></ol>
+<p>Fontes: INEP (Censo Escolar, IDEB, SAEB, Taxas de Rendimento Escolar, Taxas de Distorção Idade-Série, Indicador de Nível Socioeconômico e Indicador de Complexidade de Gestão). Página gerada em 2026-11-30.</p>
+</div>
+</body>
+
+</html>

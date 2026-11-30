@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Indicadores educacionais da rede municipal de Salto (SP): matrículas, infraestrutura, docentes, fluxo, distorção idade-série, IDEB e SAEB por escola. Dados públicos do INEP. Demonstração.">
+  <link rel="canonical" href="https://matheus-bianco.github.io/painel-da-rede/m/3545209/">
+  <link rel="alternate" type="application/json" title="Dados do painel em JSON" href="https://matheus-bianco.github.io/painel-da-rede/dados/3545209.json">
+  <title>Painel de Indicadores da Educação de Salto (SP) | Demonstração com dados reais</title>
+  <link rel="stylesheet" href="../../css/base.css?v=18">
+  <link rel="stylesheet" href="../../css/demo.css?v=18">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo demo-logo"><img src="../../img/icons/panorama.png" alt=""></span>
+      <div class="sidebar-title">
+        <span class="sidebar-title-main" id="marcaNome">Painel da Rede</span>
+        <span class="sidebar-title-sub" id="marcaSub">Demonstração com dados reais</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">NAVEGAÇÃO</div>
+      <nav class="sidebar-nav" id="nav"></nav>
+    </div>
+
+    <div class="sidebar-section demo-completa" id="sbCompleta" hidden>
+      <div class="sidebar-section-label">NA VERSÃO COMPLETA</div>
+      <ul id="listaCompleta"></ul>
+      <a class="demo-ref" id="sbRef" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="demo-cta" id="btnCta" href="#" hidden>Solicitar apresentação</a>
+      <div class="demo-contato" id="sbContato"></div>
+      <div class="demo-aviso" id="sbAviso"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-wrapper">
+    <div class="main-scroll" id="main-content">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>Carregando indicadores...</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="bol-modal" id="modal" hidden>
+    <div class="bol-caixa" role="dialog" aria-modal="true" aria-labelledby="bolTitulo">
+      <button class="bol-fechar" id="modalFechar" type="button">Fechar</button>
+      <div id="modalCorpo"></div>
+    </div>
+  </div>
+
+  <script>window.PAINEL_MUN = '3545209'; window.PAINEL_RAIZ = '../../';</script>
+
+  <script src="../../js/config.js?v=18"></script>
+  <script src="../../js/app.js?v=18"></script>
+
+  <!-- Os mesmos dados dos gráficos, em texto, para leitores de tela e assistentes de IA -->
+<div class="so-leitor" id="dadosAbertos" data-estatico="1">
+<p>Dados abertos deste painel: rede municipal de Salto (SP). O texto abaixo traz todos os indicadores que os gráficos, o mapa e as tabelas desta página mostram. Os mesmos dados estão em formato JSON, com a explicação de cada campo na chave "legenda", em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/dados/3545209.json">https://matheus-bianco.github.io/painel-da-rede/dados/3545209.json</a>, e em uma página só de texto, em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/ia/3545209.html">https://matheus-bianco.github.io/painel-da-rede/ia/3545209.html</a>.</p>
+<h2>Dados educacionais da rede municipal de Salto (SP)</h2>
+<p>Esta página traz, em texto, os mesmos dados públicos do painel de indicadores da rede municipal de Salto, para leitura por assistentes de inteligência artificial e leitores de tela. Os gráficos, o mapa e os filtros desta página mostram estes mesmos dados. É uma demonstração com dados reais.</p>
+<p>Como ler: todos os números se referem apenas às escolas da rede municipal em atividade. Matrículas, docentes, turmas e infraestrutura vêm do Censo Escolar 2025 (INEP). IDEB e SAEB são os resultados divulgados pelo INEP até 2025. A distorção idade-série é a de 2025 e indica o percentual de alunos com dois anos ou mais de atraso escolar. O INSE (2023) é o nível socioeconômico dos alunos da escola, de 1 (mais baixo) a 8 (mais alto). O ICG (2025) é a complexidade de gestão da escola, de 1 (menos complexa) a 6 (mais complexa). "sd" significa sem dado divulgado; um indicador que não aparece na linha de uma escola não foi divulgado para ela. Decimais usam vírgula. As seções 1 a 3 trazem o essencial para comparar escolas; as seções seguintes trazem as séries históricas da rede e o detalhe de cada escola.</p>
+<h2>1. Resumo da rede municipal</h2>
+<ul><li>Matrículas em 2025: 10437</li><li>Escolas em atividade: 15 (das quais 0 rurais)</li><li>Docentes: 558; turmas: 479</li><li>Matrículas em tempo integral: 3401; da educação especial: 473; em escolas rurais: 0</li><li>IDEB anos iniciais 2025: 6,8 (rede pública de SP: 6,5)</li><li>IDEB anos finais 2025: 6,2 (rede pública de SP: 5,2)</li><li>Distorção idade-série no ensino fundamental: 1,3% (anos iniciais 1,2%, anos finais 3,5%)</li></ul>
+<p>Médias simples entre as escolas, para comparar uma escola com as demais (dão o mesmo peso a cada escola, por isso podem diferir um pouco das taxas da rede acima):</p>
+<ul><li>IDEB 2025 anos iniciais: 6,8 (10 escolas com resultado)</li><li>IDEB 2025 anos finais: 6,2 (1 escolas com resultado)</li><li>Distorção idade-série anos iniciais: 1,3% (10 escolas)</li><li>Distorção idade-série anos finais: 3,5% (2 escolas)</li><li>Nível socioeconômico INSE (média dos níveis, de 1 a 8): 5,6 (10 escolas)</li><li>Matrículas por escola: 695,8</li><li>Percentual de escolas da rede sem cada item principal de infraestrutura: água potável 0,0%, esgoto da rede pública 0,0%, banheiro 0,0%, biblioteca ou sala de leitura 26,7%, laboratório de informática 46,7%, quadra de esportes 33,3%, refeitório 20,0%, internet 0,0%, internet para alunos 13,3%, algum recurso de acessibilidade 0,0%, banheiro acessível 0,0%, sala de recursos (AEE) 0,0%</li></ul>
+<h2>2. Escolas em destaque</h2>
+<h3>As 10 escolas com maior distorção idade-série</h3>
+<p>Ordenadas pelo maior valor entre anos iniciais e anos finais (10 escolas têm o indicador). Os itens de infraestrutura citados são os 12 principais: água potável, esgoto da rede pública, banheiro, biblioteca ou sala de leitura, laboratório de informática, quadra de esportes, refeitório, internet, internet para alunos, algum recurso de acessibilidade, banheiro acessível e sala de recursos (AEE).</p>
+<ol><li><b>LUIZ RODRIGUES DE ALMEIDA CEMUS V DE SALTO</b>: distorção idade-série 3,8% nos anos finais (anos iniciais 0,9%); IDEB 2025 anos iniciais 6,9; INSE 6 de 8; 591 matrículas; não tem: refeitório.</li><li><b>MARIA DA CONCEICAO LOPES GALVAO PISCIOTTA CEMUS VI</b>: distorção idade-série 3,5% nos anos iniciais; IDEB 2025 anos iniciais 6,6; INSE 6 de 8; 493 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>CEMUS I JOAO BATISTA DALLA VECCHIA</b>: distorção idade-série 3,1% nos anos finais (anos iniciais 1,2%); IDEB 2025 anos iniciais 6,2; IDEB 2025 anos finais 6,2; INSE 6 de 8; 1123 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>CEMUS VII MARIA JESUINA NASCIMENTO DE MORAES PROFA</b>: distorção idade-série 1,9% nos anos iniciais; IDEB 2025 anos iniciais 7,1; INSE 6 de 8; 513 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática, refeitório.</li><li><b>LAZARA MARIA LARA BEGOSSI PROFA CEMUS XI</b>: distorção idade-série 1,4% nos anos iniciais; IDEB 2025 anos iniciais 6,8; INSE 5 de 8; 1239 matrículas; não tem: refeitório.</li><li><b>ODILO DELLA PASCHOA PROF CEMUS IV DE SALTO</b>: distorção idade-série 1,3% nos anos iniciais; IDEB 2025 anos iniciais 7,0; INSE 6 de 8; 801 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>MARIA DE LOURDES GUARDA PROFA CEMUS IX</b>: distorção idade-série 0,9% nos anos iniciais; IDEB 2025 anos iniciais 6,7; INSE 5 de 8; 1146 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>MARIA FLORINDA ZANNI PROFA CEMUS VIII</b>: distorção idade-série 0,8% nos anos iniciais; IDEB 2025 anos iniciais 7,0; INSE 5 de 8; 935 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>JOAO BATISTA CEZAR PROF CEMUS III</b>: distorção idade-série 0,7% nos anos iniciais; IDEB 2025 anos iniciais 7,0; INSE 5 de 8; 733 matrículas; tem os 12 itens principais de infraestrutura.</li><li><b>JOAO BATISTA FERRARI TITA FERRARI CEMUS X</b>: distorção idade-série 0,7% nos anos iniciais; IDEB 2025 anos iniciais 7,1; INSE 6 de 8; 562 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática.</li></ol>
+<h3>As 10 escolas com menor IDEB 2025 nos anos iniciais</h3>
+<ol><li><b>CEMUS I JOAO BATISTA DALLA VECCHIA</b>: IDEB 2025 anos iniciais 6,2 (2023: 6,6); distorção idade-série 1,2%; INSE 6 de 8; 1123 matrículas.</li><li><b>MARIA DA CONCEICAO LOPES GALVAO PISCIOTTA CEMUS VI</b>: IDEB 2025 anos iniciais 6,6 (2023: 6,4); distorção idade-série 3,5%; INSE 6 de 8; 493 matrículas.</li><li><b>MARIA DE LOURDES GUARDA PROFA CEMUS IX</b>: IDEB 2025 anos iniciais 6,7 (2023: 6,4); distorção idade-série 0,9%; INSE 5 de 8; 1146 matrículas.</li><li><b>LAZARA MARIA LARA BEGOSSI PROFA CEMUS XI</b>: IDEB 2025 anos iniciais 6,8 (2023: 6,8); distorção idade-série 1,4%; INSE 5 de 8; 1239 matrículas.</li><li><b>LUIZ RODRIGUES DE ALMEIDA CEMUS V DE SALTO</b>: IDEB 2025 anos iniciais 6,9 (2023: sd); distorção idade-série 0,9%; INSE 6 de 8; 591 matrículas.</li><li><b>MARIA FLORINDA ZANNI PROFA CEMUS VIII</b>: IDEB 2025 anos iniciais 7,0 (2023: 6,8); distorção idade-série 0,8%; INSE 5 de 8; 935 matrículas.</li><li><b>ODILO DELLA PASCHOA PROF CEMUS IV DE SALTO</b>: IDEB 2025 anos iniciais 7,0 (2023: 7,2); distorção idade-série 1,3%; INSE 6 de 8; 801 matrículas.</li><li><b>JOAO BATISTA CEZAR PROF CEMUS III</b>: IDEB 2025 anos iniciais 7,0 (2023: 7,1); distorção idade-série 0,7%; INSE 5 de 8; 733 matrículas.</li><li><b>JOAO BATISTA FERRARI TITA FERRARI CEMUS X</b>: IDEB 2025 anos iniciais 7,1 (2023: 7,0); distorção idade-série 0,7%; INSE 6 de 8; 562 matrículas.</li><li><b>CEMUS VII MARIA JESUINA NASCIMENTO DE MORAES PROFA</b>: IDEB 2025 anos iniciais 7,1 (2023: 6,4); distorção idade-série 1,9%; INSE 6 de 8; 513 matrículas.</li></ol>
+<h3>As 1 escolas com menor IDEB 2025 nos anos finais</h3>
+<ol><li><b>CEMUS I JOAO BATISTA DALLA VECCHIA</b>: IDEB 2025 anos finais 6,2 (2023: sd); distorção idade-série 3,1%; INSE 6 de 8; 1123 matrículas.</li></ol>
+<h2>3. Todas as escolas da rede municipal (15): indicadores principais</h2>
+<p>Da maior para a menor em matrículas. Cada linha traz matrículas, IDEB 2025, distorção idade-série, INSE (de 1 a 8), ICG (de 1 a 6) e quantos dos 12 itens principais de infraestrutura a escola não tem. As escolas são urbanas, salvo quando indicado.</p>
+<ol><li><b>LAZARA MARIA LARA BEGOSSI PROFA CEMUS XI</b>: 1239 matrículas; IDEB 2025 anos iniciais 6,8; distorção anos iniciais 1,4%; INSE 5; ICG 3; faltam 1 dos 12 itens principais.</li><li><b>MARIA DE LOURDES GUARDA PROFA CEMUS IX</b>: 1146 matrículas; IDEB 2025 anos iniciais 6,7; distorção anos iniciais 0,9%; INSE 5; ICG 3.</li><li><b>CEMUS I JOAO BATISTA DALLA VECCHIA</b>: 1123 matrículas; IDEB 2025 anos iniciais 6,2; IDEB 2025 anos finais 6,2; distorção anos iniciais 1,2%; distorção anos finais 3,1%; INSE 6; ICG 6.</li><li><b>MARIA FLORINDA ZANNI PROFA CEMUS VIII</b>: 935 matrículas; IDEB 2025 anos iniciais 7,0; distorção anos iniciais 0,8%; INSE 5; ICG 3.</li><li><b>ODILO DELLA PASCHOA PROF CEMUS IV DE SALTO</b>: 801 matrículas; IDEB 2025 anos iniciais 7,0; distorção anos iniciais 1,3%; INSE 6; ICG 5.</li><li><b>JOAO BATISTA CEZAR PROF CEMUS III</b>: 733 matrículas; IDEB 2025 anos iniciais 7,0; distorção anos iniciais 0,7%; INSE 5; ICG 3.</li><li><b>LUIZ RODRIGUES DE ALMEIDA CEMUS V DE SALTO</b>: 591 matrículas; IDEB 2025 anos iniciais 6,9; distorção anos iniciais 0,9%; distorção anos finais 3,8%; INSE 6; ICG 4; faltam 1 dos 12 itens principais.</li><li><b>JOSE CARLOS KEILLER PROFESSOR CEMUS XIII</b>: 563 matrículas; ICG 2; faltam 2 dos 12 itens principais.</li><li><b>JOAO BATISTA FERRARI TITA FERRARI CEMUS X</b>: 562 matrículas; IDEB 2025 anos iniciais 7,1; distorção anos iniciais 0,7%; INSE 6; ICG 3; faltam 2 dos 12 itens principais.</li><li><b>ANTONIETA DE CAMPOS BULDRIN SONTAG PROFA CEMUS XII</b>: 516 matrículas; ICG 2; faltam 2 dos 12 itens principais.</li><li><b>CEMUS VII MARIA JESUINA NASCIMENTO DE MORAES PROFA</b>: 513 matrículas; IDEB 2025 anos iniciais 7,1; distorção anos iniciais 1,9%; INSE 6; ICG 3; faltam 3 dos 12 itens principais.</li><li><b>MARIA DA CONCEICAO LOPES GALVAO PISCIOTTA CEMUS VI</b>: 493 matrículas; IDEB 2025 anos iniciais 6,6; distorção anos iniciais 3,5%; INSE 6; ICG 3.</li><li><b>MARCIA REGINA BERTAGNA PROFA CEMUS UNIDADE XIV</b>: 449 matrículas; ICG 2; faltam 4 dos 12 itens principais.</li><li><b>CENTRO DE EDUCACAO MUNICIPAL DE SALTO UNIDADE XV PROFESSOR DANIEL GASPARINI</b>: 442 matrículas; ICG 2; faltam 3 dos 12 itens principais.</li><li><b>CEMUS II MAESTRO PROF SILVESTRE PEREIRA DE OLIVEIRA</b>: 331 matrículas; ICG 2; faltam 3 dos 12 itens principais.</li></ol>
+<h2>4. Matrículas, escolas e docentes por ano</h2>
+<table>
+<tr><th>Ano</th><th>Matrículas</th><th>Escolas</th><th>Docentes</th><th>Matrículas rurais</th><th>Creche</th><th>Pré-escola</th><th>Anos iniciais</th><th>Anos finais</th><th>EJA</th></tr>
+<tr><td>2019</td><td>9394</td><td>15</td><td>733</td><td>0</td><td>2265</td><td>2669</td><td>3886</td><td>155</td><td>304</td></tr>
+<tr><td>2020</td><td>9571</td><td>15</td><td>438</td><td>0</td><td>2362</td><td>2673</td><td>3955</td><td>158</td><td>295</td></tr>
+<tr><td>2021</td><td>9585</td><td>16</td><td>1015</td><td>0</td><td>2274</td><td>2705</td><td>4128</td><td>155</td><td>240</td></tr>
+<tr><td>2022</td><td>10057</td><td>15</td><td>1048</td><td>0</td><td>2577</td><td>2838</td><td>4300</td><td>188</td><td>154</td></tr>
+<tr><td>2023</td><td>10488</td><td>15</td><td>1143</td><td>0</td><td>2732</td><td>2914</td><td>4454</td><td>181</td><td>152</td></tr>
+<tr><td>2024</td><td>10586</td><td>15</td><td>563</td><td>0</td><td>2795</td><td>2892</td><td>4511</td><td>166</td><td>140</td></tr>
+<tr><td>2025</td><td>10437</td><td>15</td><td>558</td><td>0</td><td>2824</td><td>2810</td><td>4492</td><td>142</td><td>140</td></tr>
+</table>
+<p>Perfil das matrículas em 2025: feminino 5142, masculino 5295; cor ou raça: branca 6389, parda 1889, preta 402, amarela 51, indígena 12, não declarada 1694; tempo integral por etapa: educação infantil 2935 de 5634, anos iniciais 398 de 4492, anos finais 68 de 142; matrículas por ano do ensino fundamental: 1º ano 936, 2º ano 920, 3º ano 840, 4º ano 894, 5º ano 902, 6º ano 29, 7º ano 29, 8º ano 54, 9º ano 30; alunos que usam transporte escolar público: 1746.</p>
+<h2>5. IDEB e SAEB da rede municipal</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>IDEB da rede municipal</th><th>IDEB da rede pública de SP</th><th>SAEB Matemática</th><th>SAEB Língua Portuguesa</th></tr>
+<tr><td>2005</td><td>5,2</td><td>4,5</td><td>207,4</td><td>192,2</td></tr>
+<tr><td>2007</td><td>5,6</td><td>4,8</td><td>216,6</td><td>194,3</td></tr>
+<tr><td>2009</td><td>5,5</td><td>5,3</td><td>220,6</td><td>193,2</td></tr>
+<tr><td>2011</td><td>5,6</td><td>5,4</td><td>218,0</td><td>196,9</td></tr>
+<tr><td>2013</td><td>5,9</td><td>5,8</td><td>227,8</td><td>205,9</td></tr>
+<tr><td>2015</td><td>6,6</td><td>6,2</td><td>243,7</td><td>224,8</td></tr>
+<tr><td>2017</td><td>6,8</td><td>6,5</td><td>246,4</td><td>230,2</td></tr>
+<tr><td>2019</td><td>6,8</td><td>6,5</td><td>246,8</td><td>231,0</td></tr>
+<tr><td>2021</td><td>6,6</td><td>6,1</td><td>239,3</td><td>228,6</td></tr>
+<tr><td>2023</td><td>6,7</td><td>6,2</td><td>244,2</td><td>226,8</td></tr>
+<tr><td>2025</td><td>6,8</td><td>6,5</td><td>246,0</td><td>230,4</td></tr>
+</table>
+<h3>Anos finais</h3>
+<table>
+<tr><th>Ano</th><th>IDEB da rede municipal</th><th>IDEB da rede pública de SP</th><th>SAEB Matemática</th><th>SAEB Língua Portuguesa</th></tr>
+<tr><td>2005</td><td>sd</td><td>3,8</td><td>sd</td><td>sd</td></tr>
+<tr><td>2007</td><td>sd</td><td>4,0</td><td>sd</td><td>sd</td></tr>
+<tr><td>2009</td><td>4,9</td><td>4,3</td><td>249,7</td><td>250,4</td></tr>
+<tr><td>2011</td><td>5,7</td><td>4,4</td><td>279,6</td><td>269,2</td></tr>
+<tr><td>2013</td><td>5,8</td><td>4,4</td><td>276,9</td><td>270,2</td></tr>
+<tr><td>2015</td><td>5,9</td><td>4,7</td><td>285,4</td><td>270,0</td></tr>
+<tr><td>2017</td><td>6,2</td><td>4,9</td><td>289,4</td><td>284,8</td></tr>
+<tr><td>2019</td><td>6,1</td><td>5,2</td><td>284,9</td><td>284,1</td></tr>
+<tr><td>2021</td><td>sd</td><td>5,3</td><td>sd</td><td>sd</td></tr>
+<tr><td>2023</td><td>5,8</td><td>5,1</td><td>275,7</td><td>276,2</td></tr>
+<tr><td>2025</td><td>6,2</td><td>5,2</td><td>283,6</td><td>291,3</td></tr>
+</table>
+<h2>6. Aprovação, reprovação e abandono (%)</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>Aprovação</th><th>Reprovação</th><th>Abandono</th></tr>
+<tr><td>2020</td><td>99,4</td><td>0,6</td><td>0,0</td></tr>
+<tr><td>2021</td><td>99,4</td><td>0,5</td><td>0,1</td></tr>
+<tr><td>2022</td><td>99,5</td><td>0,5</td><td>0,0</td></tr>
+<tr><td>2023</td><td>99,7</td><td>0,3</td><td>0,0</td></tr>
+<tr><td>2024</td><td>99,7</td><td>0,3</td><td>0,0</td></tr>
+<tr><td>2025</td><td>99,4</td><td>0,6</td><td>0,0</td></tr>
+</table>
+<h3>Anos finais</h3>
+<table>
+<tr><th>Ano</th><th>Aprovação</th><th>Reprovação</th><th>Abandono</th></tr>
+<tr><td>2020</td><td>99,4</td><td>0,6</td><td>0,0</td></tr>
+<tr><td>2021</td><td>100,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>2022</td><td>97,8</td><td>2,2</td><td>0,0</td></tr>
+<tr><td>2023</td><td>99,4</td><td>0,6</td><td>0,0</td></tr>
+<tr><td>2024</td><td>98,8</td><td>1,2</td><td>0,0</td></tr>
+<tr><td>2025</td><td>99,3</td><td>0,7</td><td>0,0</td></tr>
+</table>
+<h2>7. Distorção idade-série em 2025 (%)</h2>
+<p>Por ano escolar: 1º ano 0,1, 2º ano 0,5, 3º ano 1,9, 4º ano 1,9, 5º ano 1,8, 6º ano 3,4, 7º ano 0,0, 8º ano 5,6, 9º ano 3,3. Escolas urbanas: anos iniciais 1,2, anos finais 3,5. Escolas rurais: anos iniciais sd, anos finais sd.</p>
+<h2>8. Infraestrutura: percentual de escolas da rede com cada item</h2>
+<table>
+<tr><th>Grupo</th><th>Item</th><th>2025 (%)</th><th>2024 (%)</th></tr>
+<tr><td>Serviços básicos</td><td>Água potável</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Água da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Energia da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Esgoto da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Coleta de lixo</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Banheiro</td><td>100,0</td><td>93,3</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Biblioteca ou sala de leitura</td><td>73,3</td><td>60,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de informática</td><td>53,3</td><td>13,3</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de ciências</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Quadra de esportes</td><td>66,7</td><td>60,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Parque infantil</td><td>46,7</td><td>33,3</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Pátio coberto</td><td>93,3</td><td>93,3</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Refeitório</td><td>80,0</td><td>66,7</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Sala de professores</td><td>100,0</td><td>93,3</td></tr>
+<tr><td>Tecnologia</td><td>Internet</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Tecnologia</td><td>Banda larga</td><td>93,3</td><td>93,3</td></tr>
+<tr><td>Tecnologia</td><td>Internet para alunos</td><td>86,7</td><td>93,3</td></tr>
+<tr><td>Tecnologia</td><td>Computador de mesa para alunos</td><td>60,0</td><td>60,0</td></tr>
+<tr><td>Tecnologia</td><td>Computador portátil para alunos</td><td>20,0</td><td>20,0</td></tr>
+<tr><td>Tecnologia</td><td>Tablet para alunos</td><td>93,3</td><td>93,3</td></tr>
+<tr><td>Tecnologia</td><td>Projetor multimídia</td><td>66,7</td><td>46,7</td></tr>
+<tr><td>Tecnologia</td><td>Lousa digital</td><td>13,3</td><td>13,3</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Algum recurso de acessibilidade</td><td>100,0</td><td>73,3</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Rampas</td><td>93,3</td><td>73,3</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Corrimão e guarda-corpos</td><td>66,7</td><td>46,7</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Pisos táteis</td><td>20,0</td><td>13,3</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Banheiro acessível</td><td>100,0</td><td>86,7</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Sala de recursos (AEE)</td><td>100,0</td><td>66,7</td></tr>
+</table>
+<h2>9. Docentes e contexto das escolas</h2>
+<p>Docentes: 558. Por etapa (um docente pode atuar em mais de uma): creche 71, pré-escola 188, anos iniciais 290, anos finais 31, eja 12. Maior escolaridade: ensino fundamental 0, ensino médio 11, superior sem pós 241, especialização 304, mestrado 2, doutorado 0. Com ensino superior: 547, dos quais 546 com licenciatura. Vínculo: concursado 443, contrato temporário 108, clt 12.</p>
+<p>Número de escolas por nível socioeconômico (INSE 2023, do nível 1 ao 8): nível 1: 0, nível 2: 0, nível 3: 0, nível 4: 0, nível 5: 4, nível 6: 6, nível 7: 0, nível 8: 0. Número de escolas por complexidade de gestão (ICG 2025, do nível 1 ao 6): nível 1: 0, nível 2: 5, nível 3: 7, nível 4: 1, nível 5: 1, nível 6: 1.</p>
+<h2>10. Detalhe de cada escola (15)</h2>
+<p>Complementa a seção 3, na mesma ordem: código INEP, localização, matrículas por etapa, docentes, turmas, IDEB 2023 e os itens de infraestrutura que a escola não tem, entre os 28 da seção 8.</p>
+<ol><li><b>LAZARA MARIA LARA BEGOSSI PROFA CEMUS XI</b>: código INEP 35299303; urbana; matrículas por etapa: creche 332, pré-escola 280, anos iniciais 627; 55 docentes; 49 turmas; 352 matrículas em tempo integral; 53 matrículas da educação especial; IDEB 2023 anos iniciais 6,8; não tem: laboratório de ciências, refeitório, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>MARIA DE LOURDES GUARDA PROFA CEMUS IX</b>: código INEP 35070312; urbana; matrículas por etapa: creche 185, pré-escola 208, anos iniciais 753; 55 docentes; 50 turmas; 225 matrículas em tempo integral; 59 matrículas da educação especial; IDEB 2023 anos iniciais 6,4; não tem: laboratório de ciências, parque infantil, lousa digital, corrimão e guarda-corpos, pisos táteis.</li><li><b>CEMUS I JOAO BATISTA DALLA VECCHIA</b>: código INEP 35058300; urbana; matrículas por etapa: creche 161, pré-escola 152, anos iniciais 606, anos finais 64, EJA 140; 74 docentes; 50 turmas; 292 matrículas em tempo integral; 44 matrículas da educação especial; IDEB 2023 anos iniciais 6,6; não tem: laboratório de ciências, parque infantil, computador portátil para alunos, lousa digital.</li><li><b>MARIA FLORINDA ZANNI PROFA CEMUS VIII</b>: código INEP 35070300; urbana; matrículas por etapa: creche 153, pré-escola 186, anos iniciais 596; 43 docentes; 38 turmas; 173 matrículas em tempo integral; 37 matrículas da educação especial; IDEB 2023 anos iniciais 6,8; não tem: laboratório de ciências, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>ODILO DELLA PASCHOA PROF CEMUS IV DE SALTO</b>: código INEP 35209016; urbana; matrículas por etapa: creche 142, pré-escola 124, anos iniciais 506; 61 docentes; 47 turmas; 163 matrículas em tempo integral; 77 matrículas da educação especial; IDEB 2023 anos iniciais 7,2; não tem: laboratório de ciências, parque infantil, computador portátil para alunos, lousa digital, pisos táteis.</li><li><b>JOAO BATISTA CEZAR PROF CEMUS III</b>: código INEP 35468654; urbana; matrículas por etapa: creche 193, pré-escola 242, anos iniciais 298; 38 docentes; 31 turmas; 215 matrículas em tempo integral; 26 matrículas da educação especial; IDEB 2023 anos iniciais 7,1; não tem: laboratório de ciências, parque infantil, pátio coberto, lousa digital.</li><li><b>LUIZ RODRIGUES DE ALMEIDA CEMUS V DE SALTO</b>: código INEP 35061694; urbana; matrículas por etapa: creche 161, pré-escola 120, anos iniciais 232, anos finais 78; 32 docentes; 25 turmas; 181 matrículas em tempo integral; 27 matrículas da educação especial; IDEB 2023 anos finais 5,9; não tem: laboratório de ciências, parque infantil, refeitório, computador portátil para alunos, projetor multimídia, lousa digital, pisos táteis.</li><li><b>JOSE CARLOS KEILLER PROFESSOR CEMUS XIII</b>: código INEP 35568454; urbana; matrículas por etapa: creche 203, pré-escola 360; 29 docentes; 30 turmas; 211 matrículas em tempo integral; 12 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, computador de mesa para alunos, computador portátil para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis.</li><li><b>JOAO BATISTA FERRARI TITA FERRARI CEMUS X</b>: código INEP 35352731; urbana; matrículas por etapa: creche 170, pré-escola 119, anos iniciais 273; 30 docentes; 26 turmas; 192 matrículas em tempo integral; 32 matrículas da educação especial; IDEB 2023 anos iniciais 7,0; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, computador de mesa para alunos, projetor multimídia, lousa digital, pisos táteis.</li><li><b>ANTONIETA DE CAMPOS BULDRIN SONTAG PROFA CEMUS XII</b>: código INEP 35468678; urbana; matrículas por etapa: creche 311, pré-escola 205; 20 docentes; 23 turmas; 321 matrículas em tempo integral; 12 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, computador de mesa para alunos, computador portátil para alunos, lousa digital, pisos táteis.</li><li><b>CEMUS VII MARIA JESUINA NASCIMENTO DE MORAES PROFA</b>: código INEP 35230509; urbana; matrículas por etapa: pré-escola 143, anos iniciais 370; 36 docentes; 21 turmas; 228 matrículas em tempo integral; 28 matrículas da educação especial; IDEB 2023 anos iniciais 6,4; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, computador portátil para alunos, lousa digital, pisos táteis.</li><li><b>MARIA DA CONCEICAO LOPES GALVAO PISCIOTTA CEMUS VI</b>: código INEP 35061700; urbana; matrículas por etapa: creche 132, pré-escola 130, anos iniciais 231; 25 docentes; 25 turmas; 150 matrículas em tempo integral; 26 matrículas da educação especial; IDEB 2023 anos iniciais 6,4; não tem: laboratório de ciências, banda larga, computador portátil para alunos, projetor multimídia, lousa digital, rampas, pisos táteis.</li><li><b>MARCIA REGINA BERTAGNA PROFA CEMUS UNIDADE XIV</b>: código INEP 35570904; urbana; matrículas por etapa: creche 235, pré-escola 214; 24 docentes; 26 turmas; 242 matrículas em tempo integral; 14 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, computador de mesa para alunos, computador portátil para alunos, lousa digital, pisos táteis.</li><li><b>CENTRO DE EDUCACAO MUNICIPAL DE SALTO UNIDADE XV PROFESSOR DANIEL GASPARINI</b>: código INEP 35004621; urbana; matrículas por etapa: creche 242, pré-escola 200; 16 docentes; 21 turmas; 252 matrículas em tempo integral; 11 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, computador de mesa para alunos, computador portátil para alunos, projetor multimídia, lousa digital, corrimão e guarda-corpos, pisos táteis.</li><li><b>CEMUS II MAESTRO PROF SILVESTRE PEREIRA DE OLIVEIRA</b>: código INEP 35069985; urbana; matrículas por etapa: creche 204, pré-escola 127; 20 docentes; 17 turmas; 204 matrículas em tempo integral; 15 matrículas da educação especial; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital.</li></ol>
+<p>Fontes: INEP (Censo Escolar, IDEB, SAEB, Taxas de Rendimento Escolar, Taxas de Distorção Idade-Série, Indicador de Nível Socioeconômico e Indicador de Complexidade de Gestão). Página gerada em 2026-11-30.</p>
+</div>
+</body>
+
+</html>

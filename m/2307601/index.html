@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Indicadores educacionais da rede municipal de Limoeiro do Norte (CE): matrículas, infraestrutura, docentes, fluxo, distorção idade-série, IDEB e SAEB por escola. Dados públicos do INEP. Demonstração.">
+  <link rel="canonical" href="https://matheus-bianco.github.io/painel-da-rede/m/2307601/">
+  <link rel="alternate" type="application/json" title="Dados do painel em JSON" href="https://matheus-bianco.github.io/painel-da-rede/dados/2307601.json">
+  <title>Painel de Indicadores da Educação de Limoeiro do Norte (CE) | Demonstração com dados reais</title>
+  <link rel="stylesheet" href="../../css/base.css?v=18">
+  <link rel="stylesheet" href="../../css/demo.css?v=18">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-logo demo-logo"><img src="../../img/icons/panorama.png" alt=""></span>
+      <div class="sidebar-title">
+        <span class="sidebar-title-main" id="marcaNome">Painel da Rede</span>
+        <span class="sidebar-title-sub" id="marcaSub">Demonstração com dados reais</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">NAVEGAÇÃO</div>
+      <nav class="sidebar-nav" id="nav"></nav>
+    </div>
+
+    <div class="sidebar-section demo-completa" id="sbCompleta" hidden>
+      <div class="sidebar-section-label">NA VERSÃO COMPLETA</div>
+      <ul id="listaCompleta"></ul>
+      <a class="demo-ref" id="sbRef" href="#" target="_blank" rel="noopener" hidden></a>
+      <a class="demo-cta" id="btnCta" href="#" hidden>Solicitar apresentação</a>
+      <div class="demo-contato" id="sbContato"></div>
+      <div class="demo-aviso" id="sbAviso"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main-wrapper">
+    <div class="main-scroll" id="main-content">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <span>Carregando indicadores...</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="bol-modal" id="modal" hidden>
+    <div class="bol-caixa" role="dialog" aria-modal="true" aria-labelledby="bolTitulo">
+      <button class="bol-fechar" id="modalFechar" type="button">Fechar</button>
+      <div id="modalCorpo"></div>
+    </div>
+  </div>
+
+  <script>window.PAINEL_MUN = '2307601'; window.PAINEL_RAIZ = '../../';</script>
+
+  <script src="../../js/config.js?v=18"></script>
+  <script src="../../js/app.js?v=18"></script>
+
+  <!-- Os mesmos dados dos gráficos, em texto, para leitores de tela e assistentes de IA -->
+<div class="so-leitor" id="dadosAbertos" data-estatico="1">
+<p>Dados abertos deste painel: rede municipal de Limoeiro do Norte (CE). O texto abaixo traz todos os indicadores que os gráficos, o mapa e as tabelas desta página mostram. Os mesmos dados estão em formato JSON, com a explicação de cada campo na chave "legenda", em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/dados/2307601.json">https://matheus-bianco.github.io/painel-da-rede/dados/2307601.json</a>, e em uma página só de texto, em <a tabindex="-1" href="https://matheus-bianco.github.io/painel-da-rede/ia/2307601.html">https://matheus-bianco.github.io/painel-da-rede/ia/2307601.html</a>.</p>
+<h2>Dados educacionais da rede municipal de Limoeiro do Norte (CE)</h2>
+<p>Esta página traz, em texto, os mesmos dados públicos do painel de indicadores da rede municipal de Limoeiro do Norte, para leitura por assistentes de inteligência artificial e leitores de tela. Os gráficos, o mapa e os filtros desta página mostram estes mesmos dados. É uma demonstração com dados reais.</p>
+<p>Como ler: todos os números se referem apenas às escolas da rede municipal em atividade. Matrículas, docentes, turmas e infraestrutura vêm do Censo Escolar 2025 (INEP). IDEB e SAEB são os resultados divulgados pelo INEP até 2025. A distorção idade-série é a de 2025 e indica o percentual de alunos com dois anos ou mais de atraso escolar. O INSE (2023) é o nível socioeconômico dos alunos da escola, de 1 (mais baixo) a 8 (mais alto). O ICG (2025) é a complexidade de gestão da escola, de 1 (menos complexa) a 6 (mais complexa). "sd" significa sem dado divulgado; um indicador que não aparece na linha de uma escola não foi divulgado para ela. Decimais usam vírgula. As seções 1 a 3 trazem o essencial para comparar escolas; as seções seguintes trazem as séries históricas da rede e o detalhe de cada escola.</p>
+<h2>1. Resumo da rede municipal</h2>
+<ul><li>Matrículas em 2025: 7853</li><li>Escolas em atividade: 24 (das quais 11 rurais)</li><li>Docentes: 456; turmas: 340</li><li>Matrículas em tempo integral: 2267; da educação especial: 1053; em escolas rurais: 3130</li><li>IDEB anos iniciais 2025: 7,2 (rede pública de CE: 6,8)</li><li>IDEB anos finais 2025: 6,2 (rede pública de CE: 5,6)</li><li>Distorção idade-série no ensino fundamental: 2,4% (anos iniciais 0,9%, anos finais 4,2%)</li></ul>
+<p>Médias simples entre as escolas, para comparar uma escola com as demais (dão o mesmo peso a cada escola, por isso podem diferir um pouco das taxas da rede acima):</p>
+<ul><li>IDEB 2025 anos iniciais: 7,0 (15 escolas com resultado)</li><li>IDEB 2025 anos finais: 6,2 (12 escolas com resultado)</li><li>Distorção idade-série anos iniciais: 1,0% (17 escolas)</li><li>Distorção idade-série anos finais: 4,0% (13 escolas)</li><li>Nível socioeconômico INSE (média dos níveis, de 1 a 8): 3,7 (17 escolas)</li><li>Matrículas por escola: 327,2</li><li>Percentual de escolas da rede sem cada item principal de infraestrutura: água potável 0,0%, esgoto da rede pública 54,2%, banheiro 0,0%, biblioteca ou sala de leitura 62,5%, laboratório de informática 83,3%, quadra de esportes 50,0%, refeitório 62,5%, internet 0,0%, internet para alunos 37,5%, algum recurso de acessibilidade 16,7%, banheiro acessível 33,3%, sala de recursos (AEE) 25,0%</li></ul>
+<h2>2. Escolas em destaque</h2>
+<h3>As 10 escolas com maior distorção idade-série</h3>
+<p>Ordenadas pelo maior valor entre anos iniciais e anos finais (21 escolas têm o indicador). Os itens de infraestrutura citados são os 12 principais: água potável, esgoto da rede pública, banheiro, biblioteca ou sala de leitura, laboratório de informática, quadra de esportes, refeitório, internet, internet para alunos, algum recurso de acessibilidade, banheiro acessível e sala de recursos (AEE).</p>
+<ol><li><b>VALDETRUDES EDITH HOLANDA E E F</b>: distorção idade-série 15,9% nos anos finais (anos iniciais 0,0%); IDEB 2025 anos iniciais 8,8; IDEB 2025 anos finais 7,4; INSE 3 de 8; 329 matrículas; não tem: laboratório de informática, banheiro acessível.</li><li><b>ANTONIO DE CASTRO PEREIRA E E I F</b>: distorção idade-série 5,6% nos anos finais (anos iniciais 0,0%); IDEB 2025 anos iniciais 7,6; IDEB 2025 anos finais 5,5; INSE não divulgado; 276 matrículas; não tem: esgoto da rede pública, laboratório de informática, quadra de esportes.</li><li><b>NH 6 UNID ESC E E I F</b>: distorção idade-série 4,4% nos anos finais (anos iniciais 0,8%); IDEB 2025 anos iniciais 7,1; IDEB 2025 anos finais 6,7; INSE 4 de 8; 319 matrículas; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, algum recurso de acessibilidade, banheiro acessível.</li><li><b>E E I F JOAQUIM DINO GADELHA</b>: distorção idade-série 3,7% nos anos finais (anos iniciais 0,9%); IDEB 2025 anos iniciais 5,5; IDEB 2025 anos finais 5,0; INSE 4 de 8; 519 matrículas; não tem: esgoto da rede pública, laboratório de informática.</li><li><b>PE JOAQUIM DE MENESES EEF</b>: distorção idade-série 3,6% nos anos finais; IDEB 2025 anos finais 5,6; INSE 4 de 8; 428 matrículas; não tem: quadra de esportes.</li><li><b>MINISTRO ALLYSSON PAULINELLI E E B</b>: distorção idade-série 3,4% nos anos finais; IDEB 2025 anos finais 6,0; INSE 4 de 8; 284 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática, quadra de esportes.</li><li><b>CESAR CALS NETO E E I F</b>: distorção idade-série 3,3% nos anos finais; IDEB 2025 anos finais 6,8; INSE 4 de 8; 109 matrículas; não tem: esgoto da rede pública, quadra de esportes, refeitório, sala de recursos (AEE).</li><li><b>MARIA IDALINA DE FREITAS ESC E E F</b>: distorção idade-série 3,1% nos anos iniciais; IDEB 2025 anos iniciais 6,4; INSE 3 de 8; 233 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática, quadra de esportes, refeitório, internet para alunos, sala de recursos (AEE).</li><li><b>EVALDO HOLANDA MAIA EMEF</b>: distorção idade-série 2,7% nos anos finais; IDEB 2025 anos finais 6,4; INSE 4 de 8; 514 matrículas; não tem: biblioteca ou sala de leitura, laboratório de informática, refeitório.</li><li><b>JOAO BATISTA RIBEIRO E E I F</b>: distorção idade-série 2,7% nos anos iniciais (anos finais 1,5%); IDEB 2025 anos iniciais 7,3; INSE 4 de 8; 324 matrículas; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, refeitório, internet para alunos, algum recurso de acessibilidade, banheiro acessível, sala de recursos (AEE).</li></ol>
+<h3>As 10 escolas com menor IDEB 2025 nos anos iniciais</h3>
+<ol><li><b>E E I F JOAQUIM DINO GADELHA</b>: IDEB 2025 anos iniciais 5,5 (2023: 6,1); distorção idade-série 0,9%; INSE 4 de 8; 519 matrículas.</li><li><b>JOSE HAMILTON DE OLIVEIRA EEF</b>: IDEB 2025 anos iniciais 5,6 (2023: 7,6); distorção idade-série 1,5%; INSE 4 de 8; 562 matrículas.</li><li><b>JOAO LUIS MAIA EEF</b>: IDEB 2025 anos iniciais 6,4 (2023: 6,5); distorção idade-série 0,0%; INSE 3 de 8; 408 matrículas.</li><li><b>MARIA IDALINA DE FREITAS ESC E E F</b>: IDEB 2025 anos iniciais 6,4 (2023: 6,5); distorção idade-série 3,1%; INSE 3 de 8; 233 matrículas.</li><li><b>MANOEL DE CASTRO E E I F</b>: IDEB 2025 anos iniciais 6,5 (2023: 7,9); distorção idade-série 1,8%; INSE 4 de 8; 168 matrículas.</li><li><b>JOSE ALVES DE MOURA E E F</b>: IDEB 2025 anos iniciais 6,9 (2023: 7,8); distorção idade-série 0,9%; INSE 3 de 8; 281 matrículas.</li><li><b>MA ELVANISA MOURA FREITAS SILVA E E F</b>: IDEB 2025 anos iniciais 7,1 (2023: sd); distorção idade-série 0,7%; 402 matrículas.</li><li><b>PROFESSOR JOSE AFONSO FERREIRA MAIA E E F</b>: IDEB 2025 anos iniciais 7,1 (2023: 6,0); distorção idade-série 0,0%; INSE 3 de 8; 369 matrículas.</li><li><b>NH 6 UNID ESC E E I F</b>: IDEB 2025 anos iniciais 7,1 (2023: 7,3); distorção idade-série 0,8%; INSE 4 de 8; 319 matrículas.</li><li><b>PROFESSORA MARIA GONCALVES DA ROCHA LEAL E E F</b>: IDEB 2025 anos iniciais 7,2 (2023: 7,4); distorção idade-série 0,7%; INSE 4 de 8; 285 matrículas.</li></ol>
+<h3>As 10 escolas com menor IDEB 2025 nos anos finais</h3>
+<ol><li><b>E E I F JOAQUIM DINO GADELHA</b>: IDEB 2025 anos finais 5,0 (2023: 5,6); distorção idade-série 3,7%; INSE 4 de 8; 519 matrículas.</li><li><b>JOSE HAMILTON DE OLIVEIRA EEF</b>: IDEB 2025 anos finais 5,5 (2023: sd); distorção idade-série 2,5%; INSE 4 de 8; 562 matrículas.</li><li><b>ANTONIO DE CASTRO PEREIRA E E I F</b>: IDEB 2025 anos finais 5,5 (2023: sd); distorção idade-série 5,6%; 276 matrículas.</li><li><b>PE JOAQUIM DE MENESES EEF</b>: IDEB 2025 anos finais 5,6 (2023: 5,8); distorção idade-série 3,6%; INSE 4 de 8; 428 matrículas.</li><li><b>MINISTRO ALLYSSON PAULINELLI E E B</b>: IDEB 2025 anos finais 6,0 (2023: sd); distorção idade-série 3,4%; INSE 4 de 8; 284 matrículas.</li><li><b>PROFESSOR JOSE AFONSO FERREIRA MAIA E E F</b>: IDEB 2025 anos finais 6,2 (2023: 5,2); distorção idade-série 2,3%; INSE 3 de 8; 369 matrículas.</li><li><b>EVALDO HOLANDA MAIA EMEF</b>: IDEB 2025 anos finais 6,4 (2023: 6,1); distorção idade-série 2,7%; INSE 4 de 8; 514 matrículas.</li><li><b>JOSE ALVES DE MOURA E E F</b>: IDEB 2025 anos finais 6,6 (2023: sd); distorção idade-série 0,0%; INSE 3 de 8; 281 matrículas.</li><li><b>JOAO LUIS MAIA EEF</b>: IDEB 2025 anos finais 6,7 (2023: 6,5); distorção idade-série 2,5%; INSE 3 de 8; 408 matrículas.</li><li><b>NH 6 UNID ESC E E I F</b>: IDEB 2025 anos finais 6,7 (2023: 6,9); distorção idade-série 4,4%; INSE 4 de 8; 319 matrículas.</li></ol>
+<h2>3. Todas as escolas da rede municipal (24): indicadores principais</h2>
+<p>Da maior para a menor em matrículas. Cada linha traz matrículas, IDEB 2025, distorção idade-série, INSE (de 1 a 8), ICG (de 1 a 6) e quantos dos 12 itens principais de infraestrutura a escola não tem. As escolas são urbanas, salvo quando indicado.</p>
+<ol><li><b>JOSE HAMILTON DE OLIVEIRA EEF</b>: 562 matrículas; IDEB 2025 anos iniciais 5,6; IDEB 2025 anos finais 5,5; distorção anos iniciais 1,5%; distorção anos finais 2,5%; INSE 4; ICG 4; faltam 3 dos 12 itens principais.</li><li><b>E E I F JOAQUIM DINO GADELHA</b> (rural): 519 matrículas; IDEB 2025 anos iniciais 5,5; IDEB 2025 anos finais 5,0; distorção anos iniciais 0,9%; distorção anos finais 3,7%; INSE 4; ICG 4; faltam 2 dos 12 itens principais.</li><li><b>EVALDO HOLANDA MAIA EMEF</b>: 514 matrículas; IDEB 2025 anos finais 6,4; distorção anos finais 2,7%; INSE 4; ICG 3; faltam 3 dos 12 itens principais.</li><li><b>JUDITE CHAVES SARAIVA ESCOLA E E F</b>: 471 matrículas; IDEB 2025 anos iniciais 7,4; distorção anos iniciais 0,4%; INSE 4; ICG 2; faltam 3 dos 12 itens principais.</li><li><b>PE JOAQUIM DE MENESES EEF</b>: 428 matrículas; IDEB 2025 anos finais 5,6; distorção anos finais 3,6%; INSE 4; ICG 5; faltam 1 dos 12 itens principais.</li><li><b>JOAO LUIS MAIA EEF</b> (rural): 408 matrículas; IDEB 2025 anos iniciais 6,4; IDEB 2025 anos finais 6,7; distorção anos iniciais 0,0%; distorção anos finais 2,5%; INSE 3; ICG 3; faltam 2 dos 12 itens principais.</li><li><b>MA ELVANISA MOURA FREITAS SILVA E E F</b>: 402 matrículas; IDEB 2025 anos iniciais 7,1; distorção anos iniciais 0,7%; ICG 2; faltam 3 dos 12 itens principais.</li><li><b>PROFESSOR JOSE AFONSO FERREIRA MAIA E E F</b> (rural): 369 matrículas; IDEB 2025 anos iniciais 7,1; IDEB 2025 anos finais 6,2; distorção anos iniciais 0,0%; distorção anos finais 2,3%; INSE 3; ICG 3; faltam 7 dos 12 itens principais.</li><li><b>CENTRO DE EDUCACAO INFANTIL TEOTONIO BARBOZA ARAUJO</b>: 348 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>VALDETRUDES EDITH HOLANDA E E F</b>: 329 matrículas; IDEB 2025 anos iniciais 8,8; IDEB 2025 anos finais 7,4; distorção anos iniciais 0,0%; distorção anos finais 15,9%; INSE 3; ICG 5; faltam 2 dos 12 itens principais.</li><li><b>JOAO BATISTA RIBEIRO E E I F</b> (rural): 324 matrículas; IDEB 2025 anos iniciais 7,3; distorção anos iniciais 2,7%; distorção anos finais 1,5%; INSE 4; ICG 3; faltam 8 dos 12 itens principais.</li><li><b>FRANCISCO JACY LUZ ESC EIF</b>: 321 matrículas; distorção anos iniciais 1,2%; ICG 3; faltam 4 dos 12 itens principais.</li><li><b>NH 6 UNID ESC E E I F</b> (rural): 319 matrículas; IDEB 2025 anos iniciais 7,1; IDEB 2025 anos finais 6,7; distorção anos iniciais 0,8%; distorção anos finais 4,4%; INSE 4; ICG 3; faltam 5 dos 12 itens principais.</li><li><b>ESTER GUIMARAES MALVEIRA EEIF</b>: 303 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>PROFESSORA MARIA GONCALVES DA ROCHA LEAL E E F</b>: 285 matrículas; IDEB 2025 anos iniciais 7,2; distorção anos iniciais 0,7%; INSE 4; ICG 2; faltam 4 dos 12 itens principais.</li><li><b>MINISTRO ALLYSSON PAULINELLI E E B</b>: 284 matrículas; IDEB 2025 anos finais 6,0; distorção anos finais 3,4%; INSE 4; ICG 4; faltam 3 dos 12 itens principais.</li><li><b>JOSE ALVES DE MOURA E E F</b> (rural): 281 matrículas; IDEB 2025 anos iniciais 6,9; IDEB 2025 anos finais 6,6; distorção anos iniciais 0,9%; distorção anos finais 0,0%; INSE 3; ICG 5; faltam 4 dos 12 itens principais.</li><li><b>ANTONIO DE CASTRO PEREIRA E E I F</b> (rural): 276 matrículas; IDEB 2025 anos iniciais 7,6; IDEB 2025 anos finais 5,5; distorção anos iniciais 0,0%; distorção anos finais 5,6%; ICG 3; faltam 3 dos 12 itens principais.</li><li><b>MARIA ARIDINA VIDAL DE ANDRADE E E I F</b>: 243 matrículas; ICG 2; faltam 5 dos 12 itens principais.</li><li><b>MARIA IDALINA DE FREITAS ESC E E F</b>: 233 matrículas; IDEB 2025 anos iniciais 6,4; distorção anos iniciais 3,1%; INSE 3; ICG 5; faltam 6 dos 12 itens principais.</li><li><b>JOSE CANDIDO DA COSTA E E F</b> (rural): 218 matrículas; IDEB 2025 anos iniciais 7,5; distorção anos iniciais 0,9%; INSE 4; ICG 5; faltam 6 dos 12 itens principais.</li><li><b>MANOEL DE CASTRO E E I F</b> (rural): 168 matrículas; IDEB 2025 anos iniciais 6,5; distorção anos iniciais 1,8%; INSE 4; ICG 5; faltam 7 dos 12 itens principais.</li><li><b>WILSON ESTACIO DE SOUSA E E F</b> (rural): 139 matrículas; distorção anos iniciais 1,4%; ICG 5; faltam 7 dos 12 itens principais.</li><li><b>CESAR CALS NETO E E I F</b> (rural): 109 matrículas; IDEB 2025 anos finais 6,8; distorção anos finais 3,3%; INSE 4; ICG 3; faltam 4 dos 12 itens principais.</li></ol>
+<h2>4. Matrículas, escolas e docentes por ano</h2>
+<table>
+<tr><th>Ano</th><th>Matrículas</th><th>Escolas</th><th>Docentes</th><th>Matrículas rurais</th><th>Creche</th><th>Pré-escola</th><th>Anos iniciais</th><th>Anos finais</th><th>EJA</th></tr>
+<tr><td>2019</td><td>7215</td><td>22</td><td>274</td><td>2648</td><td>819</td><td>1034</td><td>2886</td><td>2434</td><td>42</td></tr>
+<tr><td>2020</td><td>7363</td><td>22</td><td>290</td><td>2763</td><td>864</td><td>1113</td><td>2845</td><td>2457</td><td>84</td></tr>
+<tr><td>2021</td><td>7459</td><td>22</td><td>288</td><td>2833</td><td>769</td><td>1175</td><td>2907</td><td>2577</td><td>31</td></tr>
+<tr><td>2022</td><td>7804</td><td>23</td><td>327</td><td>3004</td><td>916</td><td>1201</td><td>3034</td><td>2619</td><td>34</td></tr>
+<tr><td>2023</td><td>7615</td><td>23</td><td>410</td><td>2920</td><td>944</td><td>1185</td><td>2954</td><td>2532</td><td>0</td></tr>
+<tr><td>2024</td><td>7629</td><td>23</td><td>440</td><td>2969</td><td>958</td><td>1154</td><td>3038</td><td>2479</td><td>0</td></tr>
+<tr><td>2025</td><td>7853</td><td>24</td><td>456</td><td>3130</td><td>1017</td><td>1110</td><td>3130</td><td>2423</td><td>173</td></tr>
+</table>
+<p>Perfil das matrículas em 2025: feminino 3871, masculino 3982; cor ou raça: branca 2072, parda 5116, preta 53, amarela 5, indígena 0, não declarada 607; tempo integral por etapa: educação infantil 296 de 2127, anos iniciais 107 de 3130, anos finais 1864 de 2423; matrículas por ano do ensino fundamental: 1º ano 595, 2º ano 658, 3º ano 589, 4º ano 673, 5º ano 615, 6º ano 585, 7º ano 632, 8º ano 606, 9º ano 600; alunos que usam transporte escolar público: 2303.</p>
+<h2>5. IDEB e SAEB da rede municipal</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>IDEB da rede municipal</th><th>IDEB da rede pública de CE</th><th>SAEB Matemática</th><th>SAEB Língua Portuguesa</th></tr>
+<tr><td>2005</td><td>3,5</td><td>2,8</td><td>172,4</td><td>162,6</td></tr>
+<tr><td>2007</td><td>3,9</td><td>3,5</td><td>185,6</td><td>169,1</td></tr>
+<tr><td>2009</td><td>4,3</td><td>4,1</td><td>198,3</td><td>180,8</td></tr>
+<tr><td>2011</td><td>5,0</td><td>4,7</td><td>204,7</td><td>190,4</td></tr>
+<tr><td>2013</td><td>5,1</td><td>5,0</td><td>205,9</td><td>196,2</td></tr>
+<tr><td>2015</td><td>5,5</td><td>5,7</td><td>211,4</td><td>208,8</td></tr>
+<tr><td>2017</td><td>5,5</td><td>6,1</td><td>209,7</td><td>209,0</td></tr>
+<tr><td>2019</td><td>6,4</td><td>6,3</td><td>237,6</td><td>223,6</td></tr>
+<tr><td>2021</td><td>6,5</td><td>6,1</td><td>229,2</td><td>229,2</td></tr>
+<tr><td>2023</td><td>7,2</td><td>6,5</td><td>251,8</td><td>245,6</td></tr>
+<tr><td>2025</td><td>7,2</td><td>6,8</td><td>253,7</td><td>243,4</td></tr>
+</table>
+<h3>Anos finais</h3>
+<table>
+<tr><th>Ano</th><th>IDEB da rede municipal</th><th>IDEB da rede pública de CE</th><th>SAEB Matemática</th><th>SAEB Língua Portuguesa</th></tr>
+<tr><td>2005</td><td>3,1</td><td>2,8</td><td>225,6</td><td>204,1</td></tr>
+<tr><td>2007</td><td>3,9</td><td>3,3</td><td>242,7</td><td>232,0</td></tr>
+<tr><td>2009</td><td>3,5</td><td>3,6</td><td>239,1</td><td>236,9</td></tr>
+<tr><td>2011</td><td>4,2</td><td>3,9</td><td>255,0</td><td>246,0</td></tr>
+<tr><td>2013</td><td>4,6</td><td>4,1</td><td>261,7</td><td>256,6</td></tr>
+<tr><td>2015</td><td>4,5</td><td>4,5</td><td>256,1</td><td>256,0</td></tr>
+<tr><td>2017</td><td>5,0</td><td>4,9</td><td>270,1</td><td>274,2</td></tr>
+<tr><td>2019</td><td>5,6</td><td>5,2</td><td>278,7</td><td>280,9</td></tr>
+<tr><td>2021</td><td>5,7</td><td>5,3</td><td>270,5</td><td>271,6</td></tr>
+<tr><td>2023</td><td>6,0</td><td>5,4</td><td>279,9</td><td>279,4</td></tr>
+<tr><td>2025</td><td>6,2</td><td>5,6</td><td>290,9</td><td>281,7</td></tr>
+</table>
+<h2>6. Aprovação, reprovação e abandono (%)</h2>
+<h3>Anos iniciais</h3>
+<table>
+<tr><th>Ano</th><th>Aprovação</th><th>Reprovação</th><th>Abandono</th></tr>
+<tr><td>2020</td><td>100,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>2021</td><td>100,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>2022</td><td>100,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>2023</td><td>100,0</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>2024</td><td>99,8</td><td>0,1</td><td>0,1</td></tr>
+<tr><td>2025</td><td>99,8</td><td>0,1</td><td>0,1</td></tr>
+</table>
+<h3>Anos finais</h3>
+<table>
+<tr><th>Ano</th><th>Aprovação</th><th>Reprovação</th><th>Abandono</th></tr>
+<tr><td>2020</td><td>99,5</td><td>0,0</td><td>0,5</td></tr>
+<tr><td>2021</td><td>99,7</td><td>0,0</td><td>0,3</td></tr>
+<tr><td>2022</td><td>99,8</td><td>0,0</td><td>0,2</td></tr>
+<tr><td>2023</td><td>99,8</td><td>0,0</td><td>0,2</td></tr>
+<tr><td>2024</td><td>99,6</td><td>0,2</td><td>0,2</td></tr>
+<tr><td>2025</td><td>99,7</td><td>0,2</td><td>0,1</td></tr>
+</table>
+<h2>7. Distorção idade-série em 2025 (%)</h2>
+<p>Por ano escolar: 1º ano 0,7, 2º ano 0,5, 3º ano 0,8, 4º ano 1,2, 5º ano 1,5, 6º ano 1,7, 7º ano 7,8, 8º ano 3,5, 9º ano 3,7. Escolas urbanas: anos iniciais 0,9, anos finais 4,9. Escolas rurais: anos iniciais 0,9, anos finais 3,0.</p>
+<h2>8. Infraestrutura: percentual de escolas da rede com cada item</h2>
+<table>
+<tr><th>Grupo</th><th>Item</th><th>2025 (%)</th><th>2024 (%)</th></tr>
+<tr><td>Serviços básicos</td><td>Água potável</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Água da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Energia da rede pública</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Esgoto da rede pública</td><td>45,8</td><td>47,8</td></tr>
+<tr><td>Serviços básicos</td><td>Coleta de lixo</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Serviços básicos</td><td>Banheiro</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Biblioteca ou sala de leitura</td><td>37,5</td><td>34,8</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de informática</td><td>16,7</td><td>17,4</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Laboratório de ciências</td><td>0,0</td><td>0,0</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Quadra de esportes</td><td>50,0</td><td>52,2</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Parque infantil</td><td>12,5</td><td>8,7</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Pátio coberto</td><td>91,7</td><td>95,7</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Refeitório</td><td>37,5</td><td>30,4</td></tr>
+<tr><td>Espaços de aprendizagem</td><td>Sala de professores</td><td>79,2</td><td>78,3</td></tr>
+<tr><td>Tecnologia</td><td>Internet</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Tecnologia</td><td>Banda larga</td><td>100,0</td><td>100,0</td></tr>
+<tr><td>Tecnologia</td><td>Internet para alunos</td><td>62,5</td><td>60,9</td></tr>
+<tr><td>Tecnologia</td><td>Computador de mesa para alunos</td><td>33,3</td><td>47,8</td></tr>
+<tr><td>Tecnologia</td><td>Computador portátil para alunos</td><td>29,2</td><td>34,8</td></tr>
+<tr><td>Tecnologia</td><td>Tablet para alunos</td><td>58,3</td><td>56,5</td></tr>
+<tr><td>Tecnologia</td><td>Projetor multimídia</td><td>87,5</td><td>100,0</td></tr>
+<tr><td>Tecnologia</td><td>Lousa digital</td><td>91,7</td><td>95,7</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Algum recurso de acessibilidade</td><td>83,3</td><td>82,6</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Rampas</td><td>75,0</td><td>69,6</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Corrimão e guarda-corpos</td><td>0,0</td><td>4,3</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Pisos táteis</td><td>8,3</td><td>8,7</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Banheiro acessível</td><td>66,7</td><td>69,6</td></tr>
+<tr><td>Acessibilidade e inclusão</td><td>Sala de recursos (AEE)</td><td>75,0</td><td>69,6</td></tr>
+</table>
+<h2>9. Docentes e contexto das escolas</h2>
+<p>Docentes: 456. Por etapa (um docente pode atuar em mais de uma): creche 101, pré-escola 76, anos iniciais 149, anos finais 169, eja 11. Maior escolaridade: ensino fundamental 0, ensino médio 85, superior sem pós 124, especialização 236, mestrado 11, doutorado 0. Com ensino superior: 371, dos quais 364 com licenciatura. Vínculo: concursado 294, contrato temporário 172, clt 1.</p>
+<p>Número de escolas por nível socioeconômico (INSE 2023, do nível 1 ao 8): nível 1: 0, nível 2: 0, nível 3: 5, nível 4: 12, nível 5: 0, nível 6: 0, nível 7: 0, nível 8: 0. Número de escolas por complexidade de gestão (ICG 2025, do nível 1 ao 6): nível 1: 0, nível 2: 6, nível 3: 8, nível 4: 3, nível 5: 7, nível 6: 0.</p>
+<h2>10. Detalhe de cada escola (24)</h2>
+<p>Complementa a seção 3, na mesma ordem: código INEP, localização, matrículas por etapa, docentes, turmas, IDEB 2023 e os itens de infraestrutura que a escola não tem, entre os 28 da seção 8.</p>
+<ol><li><b>JOSE HAMILTON DE OLIVEIRA EEF</b>: código INEP 23128178; urbana; distrito Limoeiro do Norte; matrículas por etapa: creche 109, pré-escola 85, anos iniciais 206, anos finais 162; 40 docentes; 28 turmas; 150 matrículas em tempo integral; 103 matrículas da educação especial; IDEB 2023 anos iniciais 7,6; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, sala de professores, computador de mesa para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>E E I F JOAQUIM DINO GADELHA</b>: código INEP 23128070; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 63, pré-escola 73, anos iniciais 219, anos finais 164; 28 docentes; 25 turmas; 174 matrículas em tempo integral; 82 matrículas da educação especial; IDEB 2023 anos iniciais 6,1; IDEB 2023 anos finais 5,6; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, parque infantil, computador de mesa para alunos, computador portátil para alunos, projetor multimídia, corrimão e guarda-corpos.</li><li><b>EVALDO HOLANDA MAIA EMEF</b>: código INEP 23273704; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos finais 514; 30 docentes; 17 turmas; 414 matrículas em tempo integral; 31 matrículas da educação especial; IDEB 2023 anos finais 6,1; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, computador de mesa para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>JUDITE CHAVES SARAIVA ESCOLA E E F</b>: código INEP 23249935; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos iniciais 471; 16 docentes; 16 turmas; 67 matrículas da educação especial; IDEB 2023 anos iniciais 7,7; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, computador de mesa para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>PE JOAQUIM DE MENESES EEF</b>: código INEP 23128089; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos finais 417, EJA 11; 26 docentes; 15 turmas; 305 matrículas em tempo integral; 42 matrículas da educação especial; IDEB 2023 anos iniciais 6,3; IDEB 2023 anos finais 5,8; não tem: laboratório de ciências, quadra de esportes, parque infantil, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>JOAO LUIS MAIA EEF</b>: código INEP 23128399; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 52, pré-escola 55, anos iniciais 180, anos finais 121; 25 docentes; 19 turmas; 117 matrículas em tempo integral; 71 matrículas da educação especial; IDEB 2023 anos iniciais 6,5; IDEB 2023 anos finais 6,5; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, parque infantil, pátio coberto, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>MA ELVANISA MOURA FREITAS SILVA E E F</b>: código INEP 23128291; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos iniciais 402; 15 docentes; 14 turmas; 31 matrículas em tempo integral; 67 matrículas da educação especial; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de ciências, parque infantil, refeitório, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>PROFESSOR JOSE AFONSO FERREIRA MAIA E E F</b>: código INEP 23128593; rural; distrito Bixopá; matrículas por etapa: creche 40, pré-escola 60, anos iniciais 139, anos finais 130; 22 docentes; 15 turmas; 99 matrículas em tempo integral; 47 matrículas da educação especial; IDEB 2023 anos iniciais 6,0; IDEB 2023 anos finais 5,2; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, parque infantil, refeitório, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>CENTRO DE EDUCACAO INFANTIL TEOTONIO BARBOZA ARAUJO</b>: código INEP 23284005; urbana; distrito Limoeiro do Norte; matrículas por etapa: creche 203, pré-escola 145; 22 docentes; 15 turmas; 86 matrículas em tempo integral; 47 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, pátio coberto, internet para alunos, computador portátil para alunos, tablet para alunos, projetor multimídia, lousa digital, corrimão e guarda-corpos, sala de recursos (AEE).</li><li><b>VALDETRUDES EDITH HOLANDA E E F</b>: código INEP 23255161; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos iniciais 53, anos finais 220, EJA 56; 19 docentes; 12 turmas; 180 matrículas em tempo integral; 55 matrículas da educação especial; IDEB 2023 anos iniciais 8,1; não tem: laboratório de informática, laboratório de ciências, parque infantil, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>JOAO BATISTA RIBEIRO E E I F</b>: código INEP 23128011; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 60, pré-escola 49, anos iniciais 147, anos finais 68; 19 docentes; 14 turmas; 39 matrículas em tempo integral; 37 matrículas da educação especial; IDEB 2023 anos iniciais 7,4; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, sala de professores, internet para alunos, computador de mesa para alunos, computador portátil para alunos, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>FRANCISCO JACY LUZ ESC EIF</b>: código INEP 23127953; urbana; distrito Limoeiro do Norte; matrículas por etapa: pré-escola 65, anos iniciais 256; 16 docentes; 14 turmas; 51 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de ciências, quadra de esportes, parque infantil, refeitório, sala de professores, computador portátil para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>NH 6 UNID ESC E E I F</b>: código INEP 23129115; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 47, pré-escola 39, anos iniciais 120, anos finais 113; 22 docentes; 16 turmas; 116 matrículas em tempo integral; 30 matrículas da educação especial; IDEB 2023 anos iniciais 7,3; IDEB 2023 anos finais 6,9; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, sala de professores, computador de mesa para alunos, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>ESTER GUIMARAES MALVEIRA EEIF</b>: código INEP 23228148; urbana; distrito Limoeiro do Norte; matrículas por etapa: creche 102, pré-escola 201; 16 docentes; 14 turmas; 42 matrículas em tempo integral; 42 matrículas da educação especial; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, refeitório, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>PROFESSORA MARIA GONCALVES DA ROCHA LEAL E E F</b>: código INEP 23223936; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos iniciais 285; 12 docentes; 10 turmas; 31 matrículas da educação especial; IDEB 2023 anos iniciais 7,4; não tem: laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, refeitório, sala de professores, internet para alunos, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>MINISTRO ALLYSSON PAULINELLI E E B</b>: código INEP 23127740; urbana; distrito Limoeiro do Norte; matrículas por etapa: anos finais 266, EJA 18; 16 docentes; 9 turmas; 208 matrículas em tempo integral; 36 matrículas da educação especial; IDEB 2023 anos iniciais 6,9; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, rampas, corrimão e guarda-corpos, pisos táteis.</li><li><b>JOSE ALVES DE MOURA E E F</b>: código INEP 23128119; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 44, pré-escola 32, anos iniciais 106, anos finais 87, EJA 12; 22 docentes; 15 turmas; 78 matrículas em tempo integral; 44 matrículas da educação especial; IDEB 2023 anos iniciais 7,8; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>ANTONIO DE CASTRO PEREIRA E E I F</b>: código INEP 23127775; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 36, pré-escola 47, anos iniciais 122, anos finais 71; 18 docentes; 12 turmas; 86 matrículas em tempo integral; 39 matrículas da educação especial; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, computador portátil para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>MARIA ARIDINA VIDAL DE ANDRADE E E I F</b>: código INEP 23128259; urbana; distrito Limoeiro do Norte; matrículas por etapa: creche 118, pré-escola 125; 14 docentes; 12 turmas; 22 matrículas em tempo integral; 37 matrículas da educação especial; não tem: esgoto da rede pública, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, refeitório, internet para alunos, computador portátil para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis.</li><li><b>MARIA IDALINA DE FREITAS ESC E E F</b>: código INEP 23128313; urbana; distrito Limoeiro do Norte; matrículas por etapa: creche 38, pré-escola 43, anos iniciais 131, EJA 21; 14 docentes; 10 turmas; 30 matrículas da educação especial; IDEB 2023 anos iniciais 6,5; não tem: biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, refeitório, internet para alunos, computador de mesa para alunos, computador portátil para alunos, tablet para alunos, corrimão e guarda-corpos, pisos táteis, sala de recursos (AEE).</li><li><b>JOSE CANDIDO DA COSTA E E F</b>: código INEP 23128143; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 42, pré-escola 39, anos iniciais 114, EJA 23; 17 docentes; 13 turmas; 32 matrículas em tempo integral; 36 matrículas da educação especial; IDEB 2023 anos iniciais 7,2; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, quadra de esportes, parque infantil, refeitório, computador de mesa para alunos, computador portátil para alunos, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>MANOEL DE CASTRO E E I F</b>: código INEP 23128330; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 19, pré-escola 18, anos iniciais 109, EJA 22; 8 docentes; 8 turmas; 9 matrículas da educação especial; IDEB 2023 anos iniciais 7,9; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, internet para alunos, algum recurso de acessibilidade, rampas, corrimão e guarda-corpos, pisos táteis, banheiro acessível.</li><li><b>WILSON ESTACIO DE SOUSA E E F</b>: código INEP 23128585; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 34, pré-escola 25, anos iniciais 70, EJA 10; 10 docentes; 11 turmas; 14 matrículas em tempo integral; 11 matrículas da educação especial; não tem: esgoto da rede pública, biblioteca ou sala de leitura, laboratório de informática, laboratório de ciências, parque infantil, refeitório, internet para alunos, computador de mesa para alunos, tablet para alunos, lousa digital, corrimão e guarda-corpos, pisos táteis, banheiro acessível, sala de recursos (AEE).</li><li><b>CESAR CALS NETO E E I F</b>: código INEP 23127856; rural; distrito Limoeiro do Norte; matrículas por etapa: creche 10, pré-escola 9, anos finais 90; 9 docentes; 6 turmas; 74 matrículas em tempo integral; 8 matrículas da educação especial; IDEB 2023 anos finais 5,3; não tem: esgoto da rede pública, laboratório de ciências, quadra de esportes, parque infantil, refeitório, computador portátil para alunos, tablet para alunos, projetor multimídia, rampas, corrimão e guarda-corpos, pisos táteis, sala de recursos (AEE).</li></ol>
+<p>Fontes: INEP (Censo Escolar, IDEB, SAEB, Taxas de Rendimento Escolar, Taxas de Distorção Idade-Série, Indicador de Nível Socioeconômico e Indicador de Complexidade de Gestão). Página gerada em 2026-11-30.</p>
+</div>
+</body>
+
+</html>

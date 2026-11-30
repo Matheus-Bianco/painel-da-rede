@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  var VERSAO = '14';
+  var VERSAO = '15';
+  // Nas páginas por município (m/<código>/index.html) os arquivos ficam duas pastas acima: a página informa a raiz e o código.
+  var RAIZ = window.PAINEL_RAIZ || '';
   var CFG = window.DEMO_CONFIG || {};
   var S = { d: null, view: 'home', charts: {}, maps: [], st: {}, brasoes: {}, fotos: {}, f: { ano: null, loc: 0, dist: -1 } };
 
@@ -54,10 +56,10 @@
   }
   function ultimo(arr) { for (var i = (arr || []).length - 1; i >= 0; i--) if (arr[i] != null) return { v: arr[i], i: i }; return null; }
   function anterior(arr, i) { for (var j = i - 1; j >= 0; j--) if (arr[j] != null) return { v: arr[j], i: j }; return null; }
-  function ico(nome) { return 'img/icons/' + nome; }
+  function ico(nome) { return RAIZ + 'img/icons/' + nome; }
   function escolaPor(inep) { var l = S.d.escolas; for (var i = 0; i < l.length; i++) if (l[i].i === inep) return l[i]; return null; }
   function local() { return S.d.nome + ' (' + S.d.uf + ')'; }
-  function brasao() { var b = S.brasoes[S.d.cod]; return b ? (b.url || 'img/brasoes/' + S.d.cod + '.png?v=' + VERSAO) : null; }
+  function brasao() { var b = S.brasoes[S.d.cod]; return b ? (b.url || RAIZ + 'img/brasoes/' + S.d.cod + '.png?v=' + VERSAO) : null; }
 
   // Indicadores por escola usados para colorir mapas e tabelas
   var IND = {
@@ -350,7 +352,7 @@
   }
   // Contorno do município (malha do IBGE): limite destacado e área externa esmaecida
   function malha() {
-    if (!S.malhaP) S.malhaP = fetch('dados/malha/' + S.d.cod + '.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    if (!S.malhaP) S.malhaP = fetch(RAIZ + 'dados/malha/' + S.d.cod + '.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return S.malhaP;
   }
   function contornar(reg) {
@@ -1232,9 +1234,9 @@
   }
   // Endereços dos dados do município, para leitores de tela e assistentes de IA (bloco invisível no topo da página e <link rel="alternate">)
   function dadosAbertos() {
-    var raiz = location.href.split(/[?#]/)[0].replace(/index\.html$/, ''), d = S.d;
+    var raiz = new URL(RAIZ || '.', location.href.split(/[?#]/)[0]).href, d = S.d;
     var json = raiz + 'dados/' + d.cod + '.json', texto = raiz + 'ia/' + d.cod + '.html', el = $('dadosAbertos');
-    if (el) {
+    if (el && !el.getAttribute('data-estatico')) {   // nas páginas por município o texto já vem escrito no HTML
       el.innerHTML = '<p>Dados abertos deste painel: rede municipal de ' + esc(local()) + '. Todos os indicadores, por escola e por ano, estão no arquivo JSON ' +
         '<a tabindex="-1" href="' + json + '">' + json + '</a>, com a explicação de cada campo na chave "legenda". Os mesmos dados, escritos por extenso, estão em ' +
         '<a tabindex="-1" href="' + texto + '">' + texto + '</a>.</p>';
@@ -1253,7 +1255,7 @@
         esc(msg || 'Abra a demonstração pelo link que você recebeu. Ele já leva ao painel do seu município.') + '</p></div>';
       return;
     }
-    fetch('dados/indice.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+    fetch(RAIZ + 'dados/indice.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
       function desenhar(q) {
         var f = semAcento(q || '');
         var itens = lista.filter(function (x) { return !f || semAcento(x[1]).indexOf(f) >= 0; }).slice(0, 200);
@@ -1312,17 +1314,17 @@
       Chart.defaults.set('plugins.datalabels', { display: false });
       Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     }
-    var m = new URLSearchParams(location.search).get('m') || CFG.municipioPadrao || '';
+    var m = new URLSearchParams(location.search).get('m') || window.PAINEL_MUN || CFG.municipioPadrao || '';
     if (!/^\d{7}$/.test(m)) return telaInicial();
-    fetch('dados/' + m + '.json?v=' + VERSAO)
+    fetch(RAIZ + 'dados/' + m + '.json?v=' + VERSAO)
       .then(function (r) { if (!r.ok) throw new Error('nao encontrado'); return r.json(); })
       .then(function (d) {
         S.d = d;
-        return fetch('img/brasoes/creditos.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+        return fetch(RAIZ + 'img/brasoes/creditos.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
       })
       .then(function (b) {
         S.brasoes = b || {};
-        return fetch('img/fotos/creditos.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+        return fetch(RAIZ + 'img/fotos/creditos.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
       })
       .then(function (f) { S.fotos = f || {}; montar(); })
       .catch(function (err) {

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '13';
+  var VERSAO = '14';
   var CFG = window.DEMO_CONFIG || {};
   var S = { d: null, view: 'home', charts: {}, maps: [], st: {}, brasoes: {}, fotos: {}, f: { ano: null, loc: 0, dist: -1 } };
 
@@ -534,7 +534,9 @@
     if (CFG.referenciaUrl) docs.push({ url: CFG.referenciaUrl, ico: 'panorama.png', rot: CFG.referenciaNome || 'Painel de referência', desc: 'Painel completo em funcionamento, na rede estadual do Rio Grande do Sul' });
     docs.push({ url: URL_CADERNO_CENSO, ico: 'politicas.png', rot: 'Caderno de Conceitos do Censo', desc: 'Definições e orientações oficiais dos indicadores (INEP), em PDF' },
       { url: URL_CENSO, ico: 'sec_evolucao.png', rot: 'Portal do Censo Escolar (INEP)', desc: 'Microdados, notas técnicas e indicadores educacionais' });
-    var fundo = foto ? ' style="background-image:linear-gradient(180deg, rgba(6,40,26,.50) 0%, rgba(6,40,26,.74) 100%), url(' + foto.url + ')"' : '';
+    // "pos" (0 a 100) é a altura da foto que aparece na faixa do banner: 0 mostra o topo, 100 a base (definido por gerador/enquadrar_fotos.py)
+    var enquadre = foto && foto.pos != null ? ';background-position:center ' + Math.max(0, Math.min(100, Number(foto.pos) || 0)) + '%' : '';
+    var fundo = foto ? ' style="background-image:linear-gradient(180deg, rgba(6,40,26,.50) 0%, rgba(6,40,26,.74) 100%), url(' + foto.url + ')' + enquadre + '"' : '';
     function credito(c, rot) { return c ? rot + ': <a href="' + esc(c.pagina) + '" target="_blank" rel="noopener">' + esc(c.autor || 'Wikimedia Commons') + '</a>' + (c.licenca ? ' (' + esc(c.licenca) + ')' : '') + ', via Wikimedia Commons. ' : ''; }
     document.body.classList.add('sidebar-hidden');
     $('main-content').innerHTML =

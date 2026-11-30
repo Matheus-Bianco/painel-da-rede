@@ -297,3 +297,15 @@
 
 /* Texto que existe na página mas não aparece na tela: indicação dos dados abertos para leitores de tela e assistentes de IA */
 .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Banner mais alto quando há foto da cidade, para ela aparecer mais. A altura acompanha a tela (cerca de um terço da
+   altura visível, entre 190 e 320 px), de modo que o Início continue cabendo em uma tela Full HD a 100% de zoom. */
+@media (min-width: 901px) {
+  .home-banner.com-foto { min-height: clamp(190px, 32vh, 320px); }
+}
+@media (min-width: 901px) and (min-height: 860px) {
+  .home-banner.com-foto .home-banner-inner { gap: 22px; }
+  .home-banner.com-foto .home-banner-flag.brasao { height: 98px; padding: 7px; }
+  .home-banner.com-foto .home-banner-title-main { font-size: 33px; }
+  .home-banner.com-foto .home-banner-title-sub { font-size: 27px; }
+}

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '11';
+  var VERSAO = '12';
   var CFG = window.DEMO_CONFIG || {};
   var S = { d: null, view: 'home', charts: {}, maps: [], st: {}, brasoes: {}, fotos: {}, f: { ano: null, loc: 0, dist: -1 } };
 
@@ -504,6 +504,29 @@
       '<div class="home-card-icon"><img src="' + ico(o.ico) + '" alt=""></div><div class="home-card-text"><div class="home-card-title">' + esc(o.rot) + '</div><div class="home-card-desc">' + esc(o.desc) + '</div></div>' +
       '<span class="home-card-arrow">' + (o.nav ? '&#8250;' : '&#8599;') + '</span></' + (o.nav ? 'div' : 'a') + '>';
   }
+  // Bloco de seção do Início: ícone, seta, título e descrição. A ordem (--i) escalona a animação de entrada.
+  function homeTile(s, i) {
+    return '<div class="sec-tile" data-nav="' + s.id + '" role="link" tabindex="0" style="--i:' + i + '">' +
+      '<div class="sec-tile-top"><span class="sec-tile-ico"><img src="' + ico(s.ico) + '" alt=""></span>' +
+      '<span class="sec-tile-seta" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
+      '<div class="sec-tile-txt"><div class="sec-tile-tit">' + esc(s.rot.replace(' (INSE)', '')) + '</div><div class="sec-tile-desc">' + esc(s.desc) + '</div></div></div>';
+  }
+  // Clique, teclado e efeito de inclinação com foco de luz que acompanha o mouse (só com mouse e sem "reduzir movimento")
+  function efeitosHome() {
+    var mm = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
+    var animar = mm('(hover: hover) and (pointer: fine)') && !mm('(prefers-reduced-motion: reduce)');
+    Array.prototype.forEach.call($('main-content').querySelectorAll('.sec-tile'), function (c) {
+      c.addEventListener('click', function () { navegar(c.getAttribute('data-nav')); });
+      c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); navegar(c.getAttribute('data-nav')); } });
+      if (!animar) return;
+      c.addEventListener('pointermove', function (ev) {
+        var r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        c.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - y) * 9).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+    });
+  }
   function rHome() {
     var d = S.d, foto = S.fotos[d.cod], br = brasao(), credB = S.brasoes[d.cod];
     var secoes = SECOES.filter(function (s) { return s.id !== 'home' && s.id !== 'dados'; });
@@ -515,14 +538,14 @@
     function credito(c, rot) { return c ? rot + ': <a href="' + esc(c.pagina) + '" target="_blank" rel="noopener">' + esc(c.autor || 'Wikimedia Commons') + '</a>' + (c.licenca ? ' (' + esc(c.licenca) + ')' : '') + ', via Wikimedia Commons. ' : ''; }
     document.body.classList.add('sidebar-hidden');
     $('main-content').innerHTML =
-      '<div class="home-wrap"><header class="home-banner' + (foto ? ' com-foto' : '') + '" role="banner"' + fundo + '>' +
+      '<div class="home-wrap"><header class="home-banner' + (foto ? ' com-foto' : '') + '" role="banner"><div class="home-banner-bg"' + fundo + '></div>' +
         '<span class="home-tag" title="Os números desta página são os oficiais do INEP para a rede municipal">Demonstração com dados reais</span>' +
         '<div class="home-banner-inner">' + (br ? '<img class="home-banner-flag brasao" src="' + br + '" alt="Brasão de ' + esc(d.nome) + '">' : '') +
         '<h1 class="home-banner-title"><span class="home-banner-title-main">Painel de Indicadores</span><span class="home-banner-title-sub">da Educação de ' + esc(d.nome) + '</span></h1></div>' +
         (foto ? '<a class="home-credito" href="' + esc(foto.pagina) + '" target="_blank" rel="noopener">Foto: ' + esc(foto.autor || 'Wikimedia Commons') + (foto.licenca ? ', ' + esc(foto.licenca) : '') + '</a>' : '') +
       '</header><div class="home-content">' +
         homeDiv('Explorar Seções', '8px 0 16px') +
-        '<div class="home-grid">' + secoes.map(function (s, i) { return homeCard({ nav: s.id, ico: s.ico, rot: s.rot.replace(' (INSE)', ''), desc: s.desc, largo: s.id === 'escolas' || s.id === 'ideb' }, i); }).join('') + '</div>' +
+        '<div class="sec-grid">' + secoes.map(homeTile).join('') + '</div>' +
         homeDiv('Documentos e Recursos', '28px 0 16px') +
         '<div class="home-grid' + (docs.length === 3 ? ' home-grid-docs' : '') + '">' + docs.map(function (o) { return homeCard(o); }).join('') + '</div>' +
         '<div class="home-footer" style="margin-top:32px"><div class="home-footer-text">Rede municipal de ensino de ' + esc(local()) + '<br>' +
@@ -534,6 +557,7 @@
     Array.prototype.forEach.call($('main-content').querySelectorAll('.home-card[data-nav]'), function (c) {
       c.addEventListener('click', function () { navegar(c.getAttribute('data-nav')); });
     });
+    efeitosHome();
   }
   function graficoIdeb(id, simples, anoMax) {
     var d = S.d.ideb, i0 = 0, i1 = d.anos.length;

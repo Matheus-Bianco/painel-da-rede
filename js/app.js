@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '15';
+  var VERSAO = '16';
   // Nas páginas por município (m/<código>/index.html) os arquivos ficam duas pastas acima: a página informa a raiz e o código.
   var RAIZ = window.PAINEL_RAIZ || '';
   var CFG = window.DEMO_CONFIG || {};
@@ -479,11 +479,25 @@
   ];
   var COMPLETA = ['Formação docente (AFD)', 'Avaliações próprias da rede', 'Comparação entre redes', 'Série histórica por escola', 'Relatórios em PDF e boletins impressos'];
 
+  // Registro anônimo de visitas: avisa a planilha de acompanhamento que a página deste município foi aberta.
+  // Vai só o código IBGE, o tipo de evento e a seção. Não conta em endereço local nem no navegador marcado com ?eu=1.
+  function registrar(evento, secao) {
+    try {
+      if (!CFG.registroUrl || !S.d || location.protocol === 'file:' || /^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname)) return;
+      if (window.localStorage && localStorage.getItem('pdr_sem_registro') === '1') return;
+      S.reg = S.reg || {};
+      if (S.reg[evento + ':' + secao]) return;      // cada seção conta uma vez por carregamento da página
+      S.reg[evento + ':' + secao] = 1;
+      var u = CFG.registroUrl + '?m=' + S.d.cod + '&e=' + evento + '&v=' + encodeURIComponent(secao || '');
+      if (window.fetch) fetch(u, { mode: 'no-cors', keepalive: true }).catch(function () {}); else (new Image()).src = u;
+    } catch (e) { /* o registro nunca pode atrapalhar a página */ }
+  }
   function navegar(id, semHist) {
     var sec = SECOES.filter(function (s) { return s.id === id; })[0] || SECOES[0];
     Object.keys(S.charts).forEach(function (k) { S.charts[k].destroy(); }); S.charts = {};
     S.maps.forEach(function (m) { m.map.remove(); }); S.maps = [];
     S.view = sec.id;
+    if (!semHist) registrar('secao', sec.id);
     document.body.classList.toggle('sidebar-hidden', sec.id === 'home');
     Array.prototype.forEach.call(document.querySelectorAll('.sidebar-tab'), function (b) { b.classList.toggle('active', b.getAttribute('data-view') === sec.id); });
     $('sidebar').classList.remove('open'); $('sidebar-overlay').classList.remove('visible');
@@ -553,7 +567,7 @@
         homeDiv('Documentos e Recursos', '28px 0 16px') +
         '<div class="home-grid' + (docs.length === 3 ? ' home-grid-docs' : '') + '">' + docs.map(function (o) { return homeCard(o); }).join('') + '</div>' +
         '<div class="home-footer" style="margin-top:32px"><div class="home-footer-text">Rede municipal de ensino de ' + esc(local()) + '<br>' +
-          'Demonstração com dados reais: os números são os oficiais do INEP para esta rede. Página independente, não é um canal oficial da prefeitura.' +
+          'Demonstração com dados reais: os números são os oficiais do INEP para esta rede. Página independente, não é um canal oficial da prefeitura. A página conta as visitas, sem identificar quem acessa.' +
           ((foto || credB) ? '<br>' + credito(foto, 'Foto') + credito(credB, 'Brasão') : '') + '</div>' +
           (br ? '<div class="home-footer-logos"><img src="' + br + '" alt="Brasão de ' + esc(d.nome) + '" style="height:64px"></div>' : '') +
         '</div></div></div>';
@@ -1306,6 +1320,7 @@
       else if (g) exportarGrafico(g.getAttribute('data-excel-graf'));
     });
     navegar(new URLSearchParams(location.search).get('view') || 'home', true);
+    registrar('abertura', S.view);
   }
   function iniciar() {
     marca();
@@ -1315,6 +1330,10 @@
       Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     }
     var m = new URLSearchParams(location.search).get('m') || window.PAINEL_MUN || CFG.municipioPadrao || '';
+    try {   // ?eu=1 marca este navegador para não contar nas visitas; ?eu=0 desfaz
+      var eu = new URLSearchParams(location.search).get('eu');
+      if (eu === '1') localStorage.setItem('pdr_sem_registro', '1'); else if (eu === '0') localStorage.removeItem('pdr_sem_registro');
+    } catch (e) { /* navegador sem armazenamento local */ }
     if (!/^\d{7}$/.test(m)) return telaInicial();
     fetch(RAIZ + 'dados/' + m + '.json?v=' + VERSAO)
       .then(function (r) { if (!r.ok) throw new Error('nao encontrado'); return r.json(); })

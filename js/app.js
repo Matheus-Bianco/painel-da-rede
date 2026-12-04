@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '16';
+  var VERSAO = '17';
   // Nas páginas por município (m/<código>/index.html) os arquivos ficam duas pastas acima: a página informa a raiz e o código.
   var RAIZ = window.PAINEL_RAIZ || '';
   var CFG = window.DEMO_CONFIG || {};
@@ -303,7 +303,7 @@
       return { label: s.rot, data: s.dados, borderColor: s.cor, backgroundColor: s.preencher ? s.cor + '22' : s.cor, fill: !!s.preencher, borderWidth: s.tracejado ? 1.5 : 2.2,
         borderDash: s.tracejado ? [5, 4] : [], pointRadius: s.tracejado ? 1.5 : 3, pointBackgroundColor: s.cor, tension: 0.3, spanGaps: true,
         datalabels: s.rotulos === false ? { display: false } : dl(f, { align: i % 2 ? 'bottom' : 'top', anchor: i % 2 ? 'start' : 'end', offset: 3, color: s.tracejado ? '#777' : '#333',
-          display: s.rotulos === 'fim' ? function (c) { return !!fimIdx && c.dataIndex === fimIdx.i; } : true }) };
+          display: typeof s.rotulos === 'function' ? s.rotulos : s.rotulos === 'fim' ? function (c) { return !!fimIdx && c.dataIndex === fimIdx.i; } : true }) };
     }) }, options: op });
   }
   /* séries: [{rot, dados, cor (texto ou lista)}] */
@@ -465,6 +465,8 @@
   // ------------------------------------------------------------------ seções
   var SECOES = [
     { id: 'home', rot: 'Início', ico: 'nav_home.png', fn: rHome, desc: 'Visão geral da rede municipal' },
+    { id: 'pne', rot: 'Metas do PNE', ico: 'nav_pne.png', fn: rPne, desc: 'Situação da rede em cada objetivo do novo plano, trajetória até a meta e detalhe por escola',
+      se: function () { return !!S.pne; }, descFn: pneResumo, largo: true },
     { id: 'acesso', rot: 'Acesso e Matrículas', ico: 'nav_acesso.png', fn: rAcesso, desc: 'Matrículas por etapa, tempo integral, perfil dos alunos e escolas' },
     { id: 'infra', rot: 'Infraestrutura', ico: 'nav_infra.png', fn: rInfra, desc: 'Serviços básicos, espaços, tecnologia e acessibilidade' },
     { id: 'icg', rot: 'Complexidade de Gestão', ico: 'escola.png', fn: rIcg, desc: 'Porte, turnos e etapas de cada escola' },
@@ -477,6 +479,7 @@
     { id: 'escolas', rot: 'Visão por Escola', ico: 'escola.png', fn: rEscolas, desc: 'Mapa, ranking e boletim individual de cada escola' },
     { id: 'dados', rot: 'Central de Dados', ico: 'territorial.png', fn: rDados, desc: 'Planilhas em Excel com os dados de cada tema e de cada escola' }
   ];
+  function secoes() { return SECOES.filter(function (s) { return !s.se || s.se(); }); }
   var COMPLETA = ['Formação docente (AFD)', 'Avaliações próprias da rede', 'Comparação entre redes', 'Série histórica por escola', 'Relatórios em PDF e boletins impressos'];
 
   // Registro anônimo de visitas: avisa a planilha de acompanhamento que a página deste município foi aberta.
@@ -493,7 +496,7 @@
     } catch (e) { /* o registro nunca pode atrapalhar a página */ }
   }
   function navegar(id, semHist) {
-    var sec = SECOES.filter(function (s) { return s.id === id; })[0] || SECOES[0];
+    var sec = secoes().filter(function (s) { return s.id === id; })[0] || SECOES[0];
     Object.keys(S.charts).forEach(function (k) { S.charts[k].destroy(); }); S.charts = {};
     S.maps.forEach(function (m) { m.map.remove(); }); S.maps = [];
     S.view = sec.id;
@@ -522,10 +525,10 @@
   }
   // Bloco de seção do Início: ícone, seta, título e descrição. A ordem (--i) escalona a animação de entrada.
   function homeTile(s, i) {
-    return '<div class="sec-tile" data-nav="' + s.id + '" role="link" tabindex="0" style="--i:' + i + '">' +
+    return '<div class="sec-tile' + (s.largo ? ' largo' : '') + '" data-nav="' + s.id + '" role="link" tabindex="0" style="--i:' + i + '">' +
       '<div class="sec-tile-top"><span class="sec-tile-ico"><img src="' + ico(s.ico) + '" alt=""></span>' +
       '<span class="sec-tile-seta" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>' +
-      '<div class="sec-tile-txt"><div class="sec-tile-tit">' + esc(s.rot.replace(' (INSE)', '')) + '</div><div class="sec-tile-desc">' + esc(s.desc) + '</div></div></div>';
+      '<div class="sec-tile-txt"><div class="sec-tile-tit">' + esc(s.rot.replace(' (INSE)', '')) + '</div><div class="sec-tile-desc">' + esc(s.descFn ? s.descFn() : s.desc) + '</div></div></div>';
   }
   // Clique, teclado e efeito de inclinação com foco de luz que acompanha o mouse (só com mouse e sem "reduzir movimento")
   function efeitosHome() {
@@ -545,7 +548,7 @@
   }
   function rHome() {
     var d = S.d, foto = S.fotos[d.cod], br = brasao(), credB = S.brasoes[d.cod];
-    var secoes = SECOES.filter(function (s) { return s.id !== 'home' && s.id !== 'dados'; });
+    var blocos = secoes().filter(function (s) { return s.id !== 'home' && s.id !== 'dados'; });
     var docs = [{ nav: 'dados', ico: 'territorial.png', rot: 'Central de Dados', desc: 'Baixe os dados do painel em planilha (.xlsx), por tema' }];
     if (CFG.referenciaUrl) docs.push({ url: CFG.referenciaUrl, ico: 'panorama.png', rot: CFG.referenciaNome || 'Painel de referência', desc: 'Painel completo em funcionamento, na rede estadual do Rio Grande do Sul' });
     docs.push({ url: URL_CADERNO_CENSO, ico: 'politicas.png', rot: 'Caderno de Conceitos do Censo', desc: 'Definições e orientações oficiais dos indicadores (INEP), em PDF' },
@@ -563,7 +566,7 @@
         (foto ? '<a class="home-credito" href="' + esc(foto.pagina) + '" target="_blank" rel="noopener">Foto: ' + esc(foto.autor || 'Wikimedia Commons') + (foto.licenca ? ', ' + esc(foto.licenca) : '') + '</a>' : '') +
       '</header><div class="home-content">' +
         homeDiv('Explorar Seções', '8px 0 16px') +
-        '<div class="sec-grid">' + secoes.map(homeTile).join('') + '</div>' +
+        '<div class="sec-grid' + (blocos.length > 10 ? ' seis' : '') + '">' + blocos.map(homeTile).join('') + '</div>' +
         homeDiv('Documentos e Recursos', '28px 0 16px') +
         '<div class="home-grid' + (docs.length === 3 ? ' home-grid-docs' : '') + '">' + docs.map(function (o) { return homeCard(o); }).join('') + '</div>' +
         '<div class="home-footer" style="margin-top:32px"><div class="home-footer-text">Rede municipal de ensino de ' + esc(local()) + '<br>' +
@@ -1036,22 +1039,210 @@
     { id: 'fluxo', rot: 'Fluxo e Rendimento', ico: 'sec_evolucao.png', desc: 'Aprovação, reprovação e abandono por etapa e por ano escolar.' },
     { id: 'tdi', rot: 'Distorção Idade-Série', ico: 'politicas.png', desc: 'Taxas por etapa, por ano escolar e por localização.' },
     { id: 'ideb', rot: 'IDEB e SAEB', ico: 'nav_ideb.png', desc: 'Série do IDEB da rede e da rede pública do estado, e proficiências do SAEB.' },
-    { id: 'contexto', rot: 'INSE e Complexidade', ico: 'nav_desigualdades.png', desc: 'Número de escolas por nível socioeconômico e por nível de complexidade de gestão.' }
+    { id: 'contexto', rot: 'INSE e Complexidade', ico: 'nav_desigualdades.png', desc: 'Número de escolas por nível socioeconômico e por nível de complexidade de gestão.' },
+    { id: 'pne', rot: 'Metas do PNE', ico: 'nav_pne.png', desc: 'Indicadores do novo plano por objetivo, com valor, alvo, prazo e situação, as séries de trajetória e os itens por escola.',
+      se: function () { return !!S.pne; } }
   ];
+  function temas() { return TEMAS.filter(function (x) { return !x.se || x.se(); }); }
   function rDados(sec) {
     var d = S.d;
     pagina(sec, [
-      { rot: 'Planilhas', ico: 'territorial.png', v: TEMAS.length, abs: 'Formato Excel (.xlsx)' },
+      { rot: 'Planilhas', ico: 'territorial.png', v: temas().length, abs: 'Formato Excel (.xlsx)' },
       { rot: 'Escolas', ico: 'escola.png', v: d.escolas.length, abs: 'Uma linha por escola', ac: 'blue' },
       { rot: 'Itens de infraestrutura', ico: 'nav_infra.png', v: d.infra.length, abs: 'Por escola e na rede', ac: 'blue' },
       { rot: 'Período', ico: 'sec_evolucao.png', v: 1, txt: d.ideb.anos[0] + ' a ' + d.ideb.anos[d.ideb.anos.length - 1], abs: 'Conforme a fonte', ac: 'yellow' }
     ],
       divisor('territorial.png', 'Planilhas para Download') +
-      '<div class="dados-grid">' + TEMAS.map(function (t, i) {
+      '<div class="dados-grid">' + temas().map(function (t, i) {
         return '<div class="dados-tile" style="animation-delay:' + (i * 40) + 'ms"><span class="ico"><img src="' + ico(t.ico) + '" alt=""></span>' +
           '<div><b>' + t.rot + '</b><p>' + t.desc + '</p><button type="button" class="btn-excel" data-excel="' + t.id + '">Baixar Excel</button></div></div>';
       }).join('') + '</div>' +
       '<div class="nota-versao">As tabelas de cada seção também têm o botão Excel, que baixa as linhas na ordem e com o filtro aplicados na tela. Todos os dados vêm de bases públicas do INEP.</div>');
+  }
+
+  // ---- Metas do PNE: só nos municípios com dados/pne/<código>.json (gerado por relatorio_diagnostico/gerar_pne_painel.py,
+  //      com os mesmos indicadores do relatório diagnóstico). Os indicadores valem para a rede inteira; os filtros de
+  //      localização e distrito atuam no mapa e na tabela de escolas.
+  var PNE_SIT = {
+    ok: { rot: 'Meta atingida', curto: 'Atingida', cor: '#5cba68', txt: '#fff' },
+    perto: { rot: 'Próximo da meta', curto: 'Próximo', cor: '#F2B705', txt: '#3a2c00' },
+    longe: { rot: 'Distante da meta', curto: 'Distante', cor: '#EE302F', txt: '#fff' },
+    neutro: { rot: 'Sem meta numérica', curto: 'Sem meta', cor: '#90A4AE', txt: '#fff' }
+  };
+  var PNE_ORDEM = ['ok', 'perto', 'longe', 'neutro'];
+  function pneConta(lista) { var n = { ok: 0, perto: 0, longe: 0, neutro: 0 }; lista.forEach(function (i) { n[i.s]++; }); return n; }
+  function pneResumo() {
+    var n = pneConta(S.pne.ind);
+    return S.pne.ind.length + ' indicadores do novo plano: ' + n.ok + ' com meta atingida, ' + n.perto + (n.perto === 1 ? ' próximo e ' : ' próximos e ') +
+      n.longe + (n.longe === 1 ? ' distante' : ' distantes') + '. Trajetória até a meta e detalhe por escola.';
+  }
+  function pneAlvo(i, semPrefixo) {
+    if (i.a == null) return 'sem meta numérica';
+    return (semPrefixo ? '' : 'meta: ') + (i.a === 0 ? 'zero' : (i.dir < 0 ? 'no máximo ' : '') + dec(i.a, 0) + '%') + (i.p ? ' até ' + i.p : '');
+  }
+  // distância até o alvo, em pontos percentuais (zero quando a meta já foi atingida)
+  function pneFalta(i) { return i.a == null ? null : Math.max(0, Math.round((i.dir < 0 ? i.v - i.a : i.a - i.v) * 10) / 10); }
+  function pneExtra(e) { return (S.pne.esc || {})[e.i] || {}; }
+  // base do ensino regular na rede municipal: creche, pré-escola e ensino fundamental (a EJA não entra)
+  function pneRegular(e) { return (e.mc || 0) + (e.mp || 0) + (e.ma || 0) + (e.mf || 0); }
+  function pneIntegral(e) { var r = pneRegular(e); return r ? Math.min(100, (e.mi || 0) / r * 100) : null; }
+  function pne25(e) { var r = pneRegular(e); return r ? ((e.mi || 0) >= 0.25 * r ? 1 : 0) : null; }
+  function pneBool(k, nome) {
+    var v = function (e) { var x = pneExtra(e)[k]; return x == null ? null : Number(x); };
+    return { rot: nome, v: v,
+      corFn: function (e) { var x = v(e); return x === 1 ? SEM4[0] : x === 0 ? SEM4[3] : '#cfd8dc'; },
+      txtFn: function (e) { var x = v(e); return x === 1 ? 'sim' : x === 0 ? 'não' : 'não informado'; },
+      legenda: '<h4>' + esc(nome) + '</h4><div class="map-legend-row"><span class="map-legend-swatch" style="background:' + SEM4[0] + '"></span>Possui</div>' +
+        '<div class="map-legend-row"><span class="map-legend-swatch" style="background:' + SEM4[3] + '"></span>Não possui</div>' };
+  }
+  function pneLinha(i) {
+    var s = PNE_SIT[i.s], falta = pneFalta(i);
+    var marc = (i.a != null && i.a > 0 && i.a < 100 ? '<i class="pne-mk" style="left:' + i.a + '%"></i>' : '') +
+      (i.uf != null ? '<i class="pne-uf" style="left:' + Math.max(0, Math.min(100, i.uf)).toFixed(1) + '%"></i>' : '');
+    var dica = i.n + ': ' + pct(i.v) + '. ' + (i.a == null ? 'Sem meta numérica na lei.' : 'Meta ' + i.m + ': ' + pneAlvo(i, true) + (falta ? ' (faltam ' + dec(falta) + ' pontos)' : '') + '.') +
+      (i.uf != null ? ' ' + S.pne.uf_nome + ': ' + pct(i.uf) + '.' : '') + ' Medida: ' + i.t.toLowerCase() + '. Fonte: ' + i.f + '.';
+    return '<div class="pne-linha" title="' + esc(dica) + '"><div class="pne-nome"><span class="pne-cod">' + esc(i.m) + '</span><span>' + esc(i.n) +
+      (i.inep ? ' <em class="pne-inep">' + esc(i.inep) + '</em>' : '') + '</span></div>' +
+      '<div class="pne-trilho"><div class="pne-fill" style="width:' + Math.max(0, Math.min(100, i.v)).toFixed(1) + '%;background:' + s.cor + '"></div>' + marc + '</div>' +
+      '<b class="pne-valor">' + pct(i.v) + '</b><span class="pne-alvo">' + pneAlvo(i) + '</span><span class="pne-chip ' + i.s + '">' + s.curto + '</span></div>';
+  }
+  function rPne(sec) {
+    var P = S.pne, I = P.ind, E = EF(), n = pneConta(I), grupos = P.grupos, traj = P.traj || [];
+    var st = S.st.pne || (S.st.pne = { g: 0, t: 0, m: 'ti' });
+    if (st.g >= grupos.length) st.g = 0;
+    if (st.t >= traj.length) st.t = 0;
+    var comMeta = I.length - n.neutro, parte = function (q) { return pct(razao(q, comMeta)) + ' dos que têm meta'; };
+    var pend = I.filter(function (i) { return i.a != null && i.s !== 'ok' && i.p; }).sort(function (a, b) { return Number(a.p) - Number(b.p); });
+    var prox = pend.length ? pend[0].p : null, noPrazo = pend.filter(function (i) { return i.p === prox; }).length;
+    var objs = [];
+    grupos.forEach(function (g, gi) { g.obj.forEach(function (o) { objs.push({ o: o, g: gi }); }); });
+    var INDM = {
+      ti: { rot: 'Alunos em tempo integral (%)', v: pneIntegral, cortes: [10, 25, 50], maior: true, casas: 0, suf: '%' },
+      fa: { rot: 'Docentes com formação adequada (%)', v: function (e) { return pneExtra(e).fa; }, cortes: [50, 75, 90], maior: true, casas: 0, suf: '%' },
+      cons: pneBool('cons', 'Conselho escolar'), net: pneBool('net', 'Internet para o ensino e rede sem fio'), aee: pneBool('aee', 'Sala de recursos multifuncionais')
+    };
+    var fonteInd = 'Fontes: INEP (Censo Escolar ' + P.ano + ', Saeb, Avaliação da Alfabetização, Adequação da Formação Docente e Distorção Idade-Série) e IBGE (Censo Demográfico 2022). Metas: ' + esc(P.lei) + '.';
+    pagina(sec, [
+      { rot: 'Indicadores acompanhados', ico: 'nav_pne.png', v: I.length, abs: 'em ' + objs.length + ' objetivos da lei', ac: 'blue', dica: 'Indicadores calculados para as metas do novo PNE' },
+      { rot: 'Meta atingida', ico: 'sec_evolucao.png', v: n.ok, abs: parte(n.ok), dica: 'Indicadores que já alcançaram o alvo da lei' },
+      { rot: 'Próximos da meta', ico: 'panorama.png', v: n.perto, abs: parte(n.perto), ac: 'yellow', dica: 'Já alcançaram 90% do alvo ou estão a até 5 pontos, nas metas de redução' },
+      { rot: 'Distantes da meta', ico: 'nav_desigualdades.png', v: n.longe, abs: parte(n.longe), ac: 'red', dica: 'Indicadores abaixo de 90% do alvo' },
+      { rot: 'Prazo mais próximo', ico: 'territorial.png', v: prox ? Number(prox) : null, txt: prox, abs: noPrazo + (noPrazo === 1 ? ' meta a cumprir' : ' metas a cumprir'), ac: 'blue',
+        dica: 'Ano do primeiro prazo entre as metas ainda não atingidas' }
+    ],
+      infoBox('O que esta página mostra?', 'A ' + esc(P.lei) + ' instituiu o novo Plano Nacional de Educação, com 19 objetivos e 73 metas. A lei delega ao Inep a definição dos indicadores oficiais (art. 28), ' +
+        'e até a geração destes dados a publicação não foi localizada. Os indicadores desta página são os mais próximos de cada meta que os dados públicos permitem calcular para o município. ' +
+        'Onde o Inep já tinha fórmula no painel do plano anterior, a fórmula é a mesma e o indicador traz o selo Inep.',
+        'Situação', [[PNE_SIT.ok.cor, 'Meta atingida'], [PNE_SIT.perto.cor, 'Próximo: já alcançou 90% do alvo (ou está a até 5 pontos, nas metas de redução)'],
+          [PNE_SIT.longe.cor, 'Distante da meta'], [PNE_SIT.neutro.cor, 'Sem meta numérica na lei']]) +
+      divisor('nav_pne.png', 'Situação por Objetivo') +
+      grade('g2w',
+        '<div class="chart-card"><div class="card-head"><div class="chart-title">Indicadores e metas por objetivo</div>' + selo() + '</div>' +
+        pills('pne-grupo', grupos.map(function (g, i) { return [String(i), esc(g.rot)]; }), String(st.g)) +
+        '<div class="pne-lista" id="pne-lista"></div>' +
+        '<div class="pne-leg"><span><i class="q"></i>Rede ou município</span><span><i class="mk"></i>Meta da lei</span><span><i class="uf"></i>' + esc(P.uf_nome) + '</span>' +
+        '<span><em class="pne-inep">Inep</em>mesma fórmula do painel do Inep no plano anterior</span></div>' +
+        '<div class="chart-source chart-source--with-export"><span class="chart-source-text">' + fonteInd + '</span><span class="chart-source-actions">' +
+        '<button type="button" class="export-btn export-btn--footer" data-excel="pne" title="Baixar os indicadores do PNE (Excel)">' + ICO_PLANILHA + '<span>Excel</span></button></span></div></div>' +
+        cartao('pne-resumo', 'Situação dos indicadores por objetivo', 'Fonte: elaboração própria, com dados do INEP e do IBGE', 340, selo(), 'Clique em um objetivo para ver os indicadores ao lado.')) +
+      (traj.length ? divisor('sec_evolucao.png', 'Trajetória até a Meta') +
+        '<div class="pne-barra">' + pills('pne-tsel', traj.map(function (x, i) { return [String(i), esc(x.c || x.n)]; }), String(st.t)) + '</div>' +
+        grade('g2w', cartao('pne-traj', '', '', 270, selo(), '&nbsp;') + '<div class="chart-card" id="pne-ritmo"></div>') : '') +
+      divisor('escola.png', 'Detalhe por Escola') +
+      '<div class="map-table-row largo">' + mapaHtml('pne-mapa', 'Escolas por indicador', pills('pne-msel',
+        [['ti', 'Tempo integral'], ['fa', 'Formação docente'], ['cons', 'Conselho escolar'], ['net', 'Internet no ensino'], ['aee', 'Sala de recursos']], st.m)) +
+        tabelaHtml('pne-tab', 'Metas por escola') + '</div>' +
+      '<div class="nota-versao">Tempo integral por escola: alunos em tempo integral sobre as matrículas de creche, pré-escola e ensino fundamental; a escola conta na meta 6.a quando chega a 25%. ' +
+        'Formação adequada: docentes com formação superior na área em que lecionam, nos anos iniciais ou, nas escolas sem essa etapa, na educação infantil ou nos anos finais. ' +
+        'Célula vazia: etapa não ofertada ou dado não divulgado.</div>',
+      { terr: true });
+
+    // indicadores do grupo de objetivos escolhido
+    function listar() {
+      $('pne-lista').innerHTML = grupos[st.g].obj.map(function (o) {
+        return '<div class="pne-obj"><b>Objetivo ' + o + '</b><span>' + esc(P.objetivos[o].tit) + '</span></div>' + I.filter(function (i) { return i.o === o; }).map(pneLinha).join('');
+      }).join('');
+    }
+    listar();
+    ligarPills('pne-grupo', function (v) { st.g = Number(v); listar(); });
+
+    // contagem por situação em cada objetivo; o clique leva ao grupo do objetivo
+    var op = base({ horizontal: true, empilhado: true, legenda: true, fmt: fmt });
+    op.indexAxis = 'y';
+    op.scales.x = { stacked: true, grid: { color: C.grid }, ticks: { font: FONTE9, precision: 0 }, beginAtZero: true };
+    op.scales.y = { stacked: true, grid: { display: false }, ticks: { font: { family: 'Inter', size: 10 } } };
+    op.layout.padding = { top: 4, right: 10 };
+    op.onClick = function (ev, el) {
+      if (!el.length) return;
+      st.g = objs[el[0].index].g;
+      Array.prototype.forEach.call($('pne-grupo').querySelectorAll('.flx-pill'), function (b) { b.classList.toggle('active', b.getAttribute('data-v') === String(st.g)); });
+      listar();
+    };
+    op.onHover = function (ev, el) { ev.native.target.style.cursor = el.length ? 'pointer' : 'default'; };
+    novo('pne-resumo', { type: 'bar', data: { labels: objs.map(function (x) { return x.o + '. ' + P.objetivos[x.o].curto; }), datasets: PNE_ORDEM.map(function (k) {
+      return { label: PNE_SIT[k].rot, data: objs.map(function (x) { return I.filter(function (i) { return i.o === x.o && i.s === k; }).length; }),
+        backgroundColor: PNE_SIT[k].cor, borderRadius: 3, maxBarThickness: 18,
+        datalabels: dl(fmt, { anchor: 'center', align: 'center', color: PNE_SIT[k].txt, font: { family: 'Inter', size: 9, weight: '700' },
+          display: function (c) { return c.dataset.data[c.dataIndex] > 0; } }) };
+    }) }, options: op });
+
+    // trajetória: resultado observado e caminho até os alvos da lei
+    function ritmo(x) {
+      var ult = x.anos[x.anos.length - 1], v1 = x.v[x.v.length - 1], k0 = 0;
+      while (x.anos[k0] < ult - 5) k0++;                     // janela de até cinco anos
+      var a0 = x.anos[k0], passo = (v1 - x.v[k0]) / (ult - a0);
+      var marco = x.marcos.filter(function (m) { return v1 < m[1]; })[0];
+      var b = [['Situação em ' + ult, pct(v1), marco ? 'próximo alvo: ' + dec(marco[1], 0) + '% até ' + marco[0] : 'os alvos da lei já foram alcançados', marco ? '' : 'bom'],
+        ['Avanço observado', (passo > 0 ? '+' : '') + dec(passo) + ' pp por ano', 'média de ' + a0 + ' a ' + ult + ', em pontos percentuais', '']];
+      if (marco) {
+        var resta = marco[0] - ult, alvo = dec(marco[1], 0) + '%';
+        var ano = passo > 0 ? Math.ceil(ult + (marco[1] - v1) / passo) : null, atraso = ano == null ? null : ano - marco[0];
+        b.push(['Ritmo necessário', resta > 0 ? '+' + dec((marco[1] - v1) / resta) + ' pp por ano' : '-', resta > 0 ? 'para chegar a ' + alvo + ' em ' + marco[0] : 'o prazo de ' + marco[0] + ' já passou', '']);
+        b.push(['Mantido o ritmo observado', ano == null ? 'Não chega' : ano > 2100 ? 'Depois de 2100' : String(ano),
+          ano == null ? 'o indicador ficou parado ou recuou no período' : ano > 2100 ? 'o alvo de ' + alvo + ' fica fora de alcance neste ritmo'
+            : 'ano em que chegaria a ' + alvo + (atraso <= 0 ? ', dentro do prazo' : ', ' + atraso + (atraso === 1 ? ' ano' : ' anos') + ' depois do prazo'),
+          ano != null && atraso <= 0 ? 'bom' : 'ruim']);
+      }
+      $('pne-ritmo').innerHTML = '<div class="card-head"><div class="chart-title">Ritmo da rede e ritmo necessário</div>' + selo() + '</div><div class="pne-ritmo-grade">' +
+        b.map(function (q) { return '<div class="pne-stat ' + q[3] + '"><span>' + q[0] + '</span><b>' + q[1] + '</b><em>' + q[2] + '</em></div>'; }).join('') + '</div>' +
+        '<div class="chart-source">Projeção linear simples, com o avanço médio do período indicado. Serve de referência, não de previsão.</div>';
+    }
+    function trajetoria() {
+      var x = traj[st.t]; if (!x) return;
+      var ult = x.anos[x.anos.length - 1], fim = Math.max(ult, x.marcos[x.marcos.length - 1][0]), anos = [], a;
+      for (a = x.anos[0]; a <= fim; a++) anos.push(a);
+      var real = anos.map(function (y) { var k = x.anos.indexOf(y); return k < 0 ? null : x.v[k]; });
+      var alvo = anos.map(function () { return null; });
+      if (x.oficial) x.oficial.anos.forEach(function (y, k) { var p = anos.indexOf(y); if (p >= 0) alvo[p] = x.oficial.v[k]; });
+      else alvo[anos.indexOf(ult)] = x.v[x.v.length - 1];
+      x.marcos.forEach(function (m) { var p = anos.indexOf(m[0]); if (p >= 0) alvo[p] = m[1]; });
+      $('pne-traj-t').textContent = x.n + ' (meta ' + x.m + ')';
+      $('pne-traj-d').textContent = x.nota;
+      $('pne-traj').closest('.chart-card').querySelector('.chart-source-text').textContent = 'Fonte: ' + x.f + '. Metas: ' + P.lei + '.';
+      linha('pne-traj', anos, [
+        { rot: 'Resultado observado', dados: real, cor: C.pri },
+        { rot: x.oficial ? 'Metas anuais do município e alvo da lei' : 'Ritmo necessário até a meta', dados: alvo, cor: '#607D8B', tracejado: true,
+          rotulos: function (c) { return c.dataset.data[c.dataIndex] != null && (!!x.oficial || anos[c.dataIndex] !== ult); } }
+      ], { fmt: function (v) { return dec(v) + '%'; }, legenda: true });
+      ritmo(x);
+    }
+    trajetoria();
+    ligarPills('pne-tsel', function (v) { st.t = Number(v); trajetoria(); });
+
+    // escolas
+    function colPct(k, t) {
+      var ind = INDM[k];
+      return { k: k, t: t, v: function (e) { var x = ind.v(e); return x == null ? null : Math.round(x * 10) / 10; }, h: function (e) { return celula(ind, ind.v(e)); } };
+    }
+    function colSN(k, t, v) {
+      return { k: k, t: t, v: v, x: function (e) { var x = v(e); return x == null ? null : x ? 'Sim' : 'Não'; },
+        h: function (e) { var x = v(e); return x == null ? '<span class="var-flat">-</span>' : '<span class="ponto" style="background:' + (x ? SEM4[0] : SEM4[3]) + '" title="' + (x ? 'Sim' : 'Não') + '"></span>'; } };
+    }
+    if (!INDM[st.m]) st.m = 'ti';
+    mapa('pne-mapa', E, INDM[st.m]);
+    ligarPills('pne-msel', function (v) { st.m = v; mapa('pne-mapa', E, INDM[v]); });
+    tabela('pne-tab', [colLocal(), colNum('m', 'Matrículas'), colPct('ti', 'Tempo integral'), colSN('t25', 'Conta na meta 6.a', pne25), colPct('fa', 'Formação adequada'),
+      colInd('ta', 'Atraso iniciais'), colInd('tf', 'Atraso finais'), colSN('aee', 'Sala de recursos', INDM.aee.v), colSN('cons', 'Conselho', INDM.cons.v), colSN('net', 'Internet no ensino', INDM.net.v)], E);
   }
 
   // ------------------------------------------------------------------ exportação em Excel (SheetJS, carregado sob demanda)
@@ -1075,7 +1266,8 @@
       ['Recorte', 'Escolas municipais em atividade'], ['Gerado em', d.gerado_em.split('-').reverse().join('/')],
       ['Fontes', 'INEP: Censo Escolar 2019 a ' + d.ano_censo + ', IDEB e SAEB 2005 a 2025, Taxas de Rendimento 2020 a 2025, Taxas de Distorção Idade-Série 2025, INSE 2023 e Indicador de Complexidade de Gestão 2025'],
       ['Observação', 'Demonstração com dados reais (bases públicas do INEP), independente da prefeitura. Células vazias indicam dado não divulgado pelo INEP.']
-    ] };
+    ].concat(S.pne ? [['Metas do PNE', 'Indicadores calculados com dados do INEP e do IBGE (Censo Demográfico 2022) para as metas da ' + S.pne.lei +
+      '. A lei delega os indicadores oficiais ao Inep, e até a geração destes dados a publicação não foi localizada.']] : []) };
   }
   function salvarPlanilha(sufixo, abas, semLeiame) {
     comXLSX(function () {
@@ -1164,11 +1356,32 @@
         return [e.i, e.n, e.l === 2 ? 'Rural' : 'Urbana', e.la, e.lo, e.m, e.mc, e.mp, e.ma, e.mf, e.me, e.mi, e.ms, e.t, e.d, e.ia0, e.ia, e.if0, e['if'], e.ta, e.tf,
           e.ns ? ROM[e.ns - 1] : null, e.cg].concat(d.infra.map(function (x, i) { return simNao(e.x.charAt(i)); }));
       })) }];
+    },
+    pne: function () {
+      var P = S.pne; if (!P) return [];
+      var sn = function (b) { return b == null ? null : b ? 'Sim' : 'Não'; };
+      var ind = [['Objetivo', 'Título do objetivo', 'Meta', 'Indicador', 'Valor (%)', 'Alvo (%)', 'Prazo', 'Sentido', 'Situação', 'Distância até o alvo (pontos)', P.uf_nome + ' (%)',
+        'Tipo de medida', 'Fórmula do Inep seguida', 'Fonte']].concat(P.ind.map(function (i) {
+        return [i.o, P.objetivos[i.o].tit, i.m, i.n, i.v, i.a, i.p ? Number(i.p) : null, i.dir < 0 ? 'Menor é melhor' : 'Maior é melhor', PNE_SIT[i.s].rot, pneFalta(i), i.uf, i.t, i.inep || null, i.f];
+      }));
+      var tr = [['Indicador', 'Meta', 'Ano', 'Valor (%)', 'Tipo', 'Fonte']];
+      P.traj.forEach(function (x) {
+        x.anos.forEach(function (a, k) { tr.push([x.n, x.m, a, x.v[k], 'Resultado observado', x.f]); });
+        if (x.oficial) x.oficial.anos.forEach(function (a, k) { tr.push([x.n, x.m, a, x.oficial.v[k], 'Meta anual do município', x.f]); });
+        x.marcos.forEach(function (m) { tr.push([x.n, x.m, m[0], m[1], 'Alvo da lei', P.lei]); });
+      });
+      var porEsc = [['Código INEP', 'Escola', 'Localização', 'Matrículas', 'Alunos em tempo integral (%)', 'Conta na meta 6.a (25% dos alunos)', 'Docentes com formação adequada (%)',
+        'Distorção anos iniciais (%)', 'Distorção anos finais (%)', 'Sala de recursos', 'Conselho escolar', 'Internet para o ensino e rede sem fio', 'Ações de educação ambiental']]
+        .concat(S.d.escolas.map(function (e) {
+          var x = pneExtra(e), ti = pneIntegral(e);
+          return [e.i, e.n, e.l === 2 ? 'Rural' : 'Urbana', e.m, ti == null ? null : Math.round(ti * 10) / 10, sn(pne25(e)), x.fa == null ? null : x.fa, e.ta, e.tf, sn(x.aee), sn(x.cons), sn(x.net), sn(x.amb)];
+        }));
+      return [{ nome: 'Metas do PNE', linhas: ind }, { nome: 'PNE trajetorias', linhas: tr }, { nome: 'PNE por escola', linhas: porEsc }];
     }
   };
   function exportar(tema) {
     var abas = [];
-    (tema === 'tudo' ? ['escolas', 'acesso', 'infra', 'docencia', 'fluxo', 'tdi', 'ideb', 'contexto'] : [tema]).forEach(function (t) { if (ABAS[t]) abas = abas.concat(ABAS[t]()); });
+    (tema === 'tudo' ? ['escolas', 'acesso', 'infra', 'docencia', 'fluxo', 'tdi', 'ideb', 'contexto', 'pne'] : [tema]).forEach(function (t) { if (ABAS[t]) abas = abas.concat(ABAS[t]()); });
     if (abas.length) salvarPlanilha(tema === 'tudo' ? 'completo' : tema, abas);
   }
   /* Dados do gráfico tal como estão na tela: uma linha por categoria e uma coluna por série, com a fonte no topo. */
@@ -1285,11 +1498,11 @@
     $('marcaSub').textContent = local();
     document.title = (CFG.marca || 'Painel da Rede') + ' | ' + local();
     dadosAbertos();
-    $('nav').innerHTML = SECOES.map(function (s) {
+    $('nav').innerHTML = secoes().map(function (s) {
       return '<button class="sidebar-tab" data-view="' + s.id + '" id="tab-' + s.id + '"><img class="nav-icon" src="' + ico(s.ico) + '" alt=""> ' + s.rot + '</button>';
     }).join('');
     $('nav').addEventListener('click', function (ev) { var b = ev.target.closest('.sidebar-tab'); if (b) navegar(b.getAttribute('data-view')); });
-    $('listaCompleta').innerHTML = COMPLETA.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('listaCompleta').innerHTML = (S.pne ? COMPLETA : ['Metas do novo PNE, por objetivo e por escola'].concat(COMPLETA)).map(function (x) { return '<li>' + x + '</li>'; }).join('');
     if (CFG.referenciaUrl) {
       $('sbRef').href = CFG.referenciaUrl;
       $('sbRef').innerHTML = '<span>Veja um painel completo em funcionamento</span><b>' + esc(CFG.referenciaNome || 'Painel de referência') + '</b>';
@@ -1345,7 +1558,13 @@
         S.brasoes = b || {};
         return fetch(RAIZ + 'img/fotos/creditos.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
       })
-      .then(function (f) { S.fotos = f || {}; montar(); })
+      .then(function (f) {
+        S.fotos = f || {};
+        return fetch(RAIZ + 'dados/pne/indice.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : []; }).then(function (lista) {
+          return lista.indexOf(m) < 0 ? null : fetch(RAIZ + 'dados/pne/' + m + '.json?v=' + VERSAO).then(function (r) { return r.ok ? r.json() : null; });
+        }).catch(function () { return null; });
+      })
+      .then(function (p) { S.pne = p && p.ind && p.ind.length ? p : null; montar(); })
       .catch(function (err) {
         if (S.d) { console.error(err); $('main-content').innerHTML = '<div class="placeholder-view">Não foi possível montar o painel. Recarregue a página.</div>'; }
         else telaInicial('Ainda não há demonstração para este município. Escolha outro na lista ou solicite a inclusão.');

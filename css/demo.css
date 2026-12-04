@@ -309,3 +309,50 @@
   .home-banner.com-foto .home-banner-title-main { font-size: 33px; }
   .home-banner.com-foto .home-banner-title-sub { font-size: 27px; }
 }
+
+/* ── Metas do PNE ── */
+/* Linha de indicador: nome, barra com marcador da meta e do estado, valor, alvo e situação */
+.pne-lista { display: grid; gap: 1px; margin: 8px 0 4px; }
+.pne-obj { display: flex; align-items: baseline; gap: 8px; margin-top: 9px; padding-bottom: 3px; border-bottom: 1px solid var(--border); font-size: 10.5px; font-weight: 600; color: var(--text-sec); }
+.pne-obj:first-child { margin-top: 0; }
+.pne-obj b { font-size: 9px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: var(--pri); white-space: nowrap; }
+.pne-linha { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(90px, 1fr) 50px 134px 66px; gap: 10px; align-items: center; padding: 4px; border-radius: 6px; font-size: 11px; }
+.pne-linha:hover { background: rgba(0,150,57,.06); }
+.pne-nome { display: flex; gap: 7px; align-items: baseline; min-width: 0; line-height: 1.3; color: var(--text); }
+.pne-cod { flex-shrink: 0; min-width: 30px; font-size: 9.5px; font-weight: 800; color: var(--text-light); font-variant-numeric: tabular-nums; }
+.pne-inep { font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: #14507F; background: #e3eef8; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.pne-trilho { position: relative; height: 12px; background: #eef1f5; border-radius: 6px; }
+.pne-fill { height: 100%; min-width: 2px; border-radius: 6px; }
+.pne-mk { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #1A2332; border-radius: 1px; }
+.pne-uf { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; border: 2px solid #5A6B7F; }
+.pne-valor { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pne-alvo { font-size: 10px; color: var(--text-sec); white-space: nowrap; }
+.pne-chip { justify-self: start; font-size: 9.5px; font-weight: 800; border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
+.pne-chip.ok { background: #e3f4e6; color: #1e7a33; }
+.pne-chip.perto { background: #fff3c4; color: #7a5a00; }
+.pne-chip.longe { background: #fde4e2; color: #b3261e; }
+.pne-chip.neutro { background: #eceff1; color: #546E7A; }
+.pne-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 2px; font-size: 9.5px; color: var(--text-sec); }
+.pne-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.pne-leg i.q { width: 16px; height: 8px; border-radius: 4px; background: #b9c4cf; }
+.pne-leg i.mk { width: 2px; height: 12px; background: #1A2332; }
+.pne-leg i.uf { width: 8px; height: 8px; border-radius: 50%; border: 2px solid #5A6B7F; }
+/* Trajetória: seletor do indicador e cartão de ritmo */
+.pne-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 6px; }
+.pne-ritmo-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.pne-stat { display: grid; gap: 2px; align-content: start; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 11px; }
+.pne-stat span { font-size: 9px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--text-light); }
+.pne-stat b { font-size: 18px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text); }
+.pne-stat em { font-style: normal; font-size: 10px; line-height: 1.35; color: var(--text-sec); }
+.pne-stat.bom b { color: var(--up); }
+.pne-stat.ruim b { color: var(--down); }
+/* Início: com a aba do PNE são onze blocos; o do PNE ocupa duas colunas e a grade passa a seis */
+.sec-tile.largo { grid-column: span 2; }
+@media (min-width: 901px) {
+  .sec-grid.seis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pne-linha { grid-template-columns: minmax(0, 1fr) 50px 66px; gap: 4px 8px; padding: 6px 2px; }
+  .pne-nome, .pne-alvo { grid-column: 1 / -1; }
+  .pne-alvo { order: 5; }
+}

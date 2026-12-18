@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var VERSAO = '17';
+  var VERSAO = '18';
   // Nas páginas por município (m/<código>/index.html) os arquivos ficam duas pastas acima: a página informa a raiz e o código.
   var RAIZ = window.PAINEL_RAIZ || '';
   var CFG = window.DEMO_CONFIG || {};
@@ -1082,6 +1082,15 @@
   }
   // distância até o alvo, em pontos percentuais (zero quando a meta já foi atingida)
   function pneFalta(i) { return i.a == null ? null : Math.max(0, Math.round((i.dir < 0 ? i.v - i.a : i.a - i.v) * 10) / 10); }
+  // quanto falta em número absoluto ("≈ 3.230 crianças") e o ritmo anual necessário, só nos indicadores abaixo do alvo
+  function pneQuanto(i, porExtenso) { return i.q == null ? '' : (i.qa ? (porExtenso ? 'cerca de ' : '≈ ') : '') + dec(i.q, 0) + ' ' + i.qu; }
+  function pneRit(v) { return dec(v, Math.abs(v) < 0.1 ? 2 : 1); }   // ritmos muito pequenos não viram "0,0"
+  function pneCaminho(i) {
+    var p = [pneQuanto(i)];
+    if (i.rn != null) p.push(pneRit(i.rn) + ' pp por ano');
+    p = p.filter(Boolean);
+    return p.length ? '<small>' + esc(p.join(' · ')) + '</small>' : '';
+  }
   function pneExtra(e) { return (S.pne.esc || {})[e.i] || {}; }
   // base do ensino regular na rede municipal: creche, pré-escola e ensino fundamental (a EJA não entra)
   function pneRegular(e) { return (e.mc || 0) + (e.mp || 0) + (e.ma || 0) + (e.mf || 0); }
@@ -1100,11 +1109,13 @@
     var marc = (i.a != null && i.a > 0 && i.a < 100 ? '<i class="pne-mk" style="left:' + i.a + '%"></i>' : '') +
       (i.uf != null ? '<i class="pne-uf" style="left:' + Math.max(0, Math.min(100, i.uf)).toFixed(1) + '%"></i>' : '');
     var dica = i.n + ': ' + pct(i.v) + '. ' + (i.a == null ? 'Sem meta numérica na lei.' : 'Meta ' + i.m + ': ' + pneAlvo(i, true) + (falta ? ' (faltam ' + dec(falta) + ' pontos)' : '') + '.') +
+      (i.q != null ? ' Faltam ' + pneQuanto(i, true) + '.' : '') +
+      (i.rn != null ? ' Ritmo necessário até ' + i.p + ': ' + pneRit(i.rn) + ' pp por ano' + (i.ro != null ? '; observado desde ' + i.rd + ': ' + pneRit(i.ro) + ' pp por ano' : '') + '.' : '') +
       (i.uf != null ? ' ' + S.pne.uf_nome + ': ' + pct(i.uf) + '.' : '') + ' Medida: ' + i.t.toLowerCase() + '. Fonte: ' + i.f + '.';
     return '<div class="pne-linha" title="' + esc(dica) + '"><div class="pne-nome"><span class="pne-cod">' + esc(i.m) + '</span><span>' + esc(i.n) +
       (i.inep ? ' <em class="pne-inep">' + esc(i.inep) + '</em>' : '') + '</span></div>' +
       '<div class="pne-trilho"><div class="pne-fill" style="width:' + Math.max(0, Math.min(100, i.v)).toFixed(1) + '%;background:' + s.cor + '"></div>' + marc + '</div>' +
-      '<b class="pne-valor">' + pct(i.v) + '</b><span class="pne-alvo">' + pneAlvo(i) + '</span><span class="pne-chip ' + i.s + '">' + s.curto + '</span></div>';
+      '<b class="pne-valor">' + pct(i.v) + '</b><span class="pne-alvo">' + pneAlvo(i) + pneCaminho(i) + '</span><span class="pne-chip ' + i.s + '">' + s.curto + '</span></div>';
   }
   function rPne(sec) {
     var P = S.pne, I = P.ind, E = EF(), n = pneConta(I), grupos = P.grupos, traj = P.traj || [];
@@ -1141,7 +1152,8 @@
         pills('pne-grupo', grupos.map(function (g, i) { return [String(i), esc(g.rot)]; }), String(st.g)) +
         '<div class="pne-lista" id="pne-lista"></div>' +
         '<div class="pne-leg"><span><i class="q"></i>Rede ou município</span><span><i class="mk"></i>Meta da lei</span><span><i class="uf"></i>' + esc(P.uf_nome) + '</span>' +
-        '<span><em class="pne-inep">Inep</em>mesma fórmula do painel do Inep no plano anterior</span></div>' +
+        '<span><em class="pne-inep">Inep</em>mesma fórmula do painel do Inep no plano anterior</span>' +
+        '<span>Sob a meta: quanto falta em número absoluto (≈ aproximado) e o ritmo necessário até o prazo, em pontos percentuais por ano</span></div>' +
         '<div class="chart-source chart-source--with-export"><span class="chart-source-text">' + fonteInd + '</span><span class="chart-source-actions">' +
         '<button type="button" class="export-btn export-btn--footer" data-excel="pne" title="Baixar os indicadores do PNE (Excel)">' + ICO_PLANILHA + '<span>Excel</span></button></span></div></div>' +
         cartao('pne-resumo', 'Situação dos indicadores por objetivo', 'Fonte: elaboração própria, com dados do INEP e do IBGE', 340, selo(), 'Clique em um objetivo para ver os indicadores ao lado.')) +
@@ -1360,9 +1372,9 @@
     pne: function () {
       var P = S.pne; if (!P) return [];
       var sn = function (b) { return b == null ? null : b ? 'Sim' : 'Não'; };
-      var ind = [['Objetivo', 'Título do objetivo', 'Meta', 'Indicador', 'Valor (%)', 'Alvo (%)', 'Prazo', 'Sentido', 'Situação', 'Distância até o alvo (pontos)', P.uf_nome + ' (%)',
+      var ind = [['Objetivo', 'Título do objetivo', 'Meta', 'Indicador', 'Valor (%)', 'Alvo (%)', 'Prazo', 'Sentido', 'Situação', 'Distância até o alvo (pontos)', 'Falta em número absoluto', 'Unidade', 'Ritmo necessário (pp por ano)', 'Ritmo observado (pp por ano)', 'Ritmo observado desde', P.uf_nome + ' (%)',
         'Tipo de medida', 'Fórmula do Inep seguida', 'Fonte']].concat(P.ind.map(function (i) {
-        return [i.o, P.objetivos[i.o].tit, i.m, i.n, i.v, i.a, i.p ? Number(i.p) : null, i.dir < 0 ? 'Menor é melhor' : 'Maior é melhor', PNE_SIT[i.s].rot, pneFalta(i), i.uf, i.t, i.inep || null, i.f];
+        return [i.o, P.objetivos[i.o].tit, i.m, i.n, i.v, i.a, i.p ? Number(i.p) : null, i.dir < 0 ? 'Menor é melhor' : 'Maior é melhor', PNE_SIT[i.s].rot, pneFalta(i), i.q == null ? null : i.q, i.q == null ? null : i.qu, i.rn == null ? null : i.rn, i.ro == null ? null : i.ro, i.rd || null, i.uf, i.t, i.inep || null, i.f];
       }));
       var tr = [['Indicador', 'Meta', 'Ano', 'Valor (%)', 'Tipo', 'Fonte']];
       P.traj.forEach(function (x) {
